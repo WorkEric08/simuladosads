@@ -1,0 +1,9 @@
+{
+  "appId": "br.eric.simuladoads",
+  "appName": "Simulado ADS",
+  "webDir": "www",
+  "backgroundColor": "#EDF1F2",
+  "android": {
+    "backgroundColor": "#EDF1F2"
+  }
+}
