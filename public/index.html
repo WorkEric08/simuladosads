@@ -87,8 +87,6 @@
     overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0;
   }
 
-  /* Cabeçalho */
-  .masthead { display: grid; gap: 10px; }
   .eyebrow {
     margin: 0;
     font-family: var(--font-mono);
@@ -98,16 +96,6 @@
     text-transform: uppercase;
     color: var(--muted);
   }
-  h1 {
-    margin: 0;
-    font-family: var(--font-display);
-    font-weight: 700;
-    font-size: clamp(30px, 6.4vw, 44px);
-    line-height: 1.05;
-    letter-spacing: -.015em;
-    text-wrap: balance;
-  }
-  .lead { margin: 0; max-width: 60ch; color: var(--muted); font-size: 16px; }
 
   /* Abas de disciplina */
   .tabs {
@@ -244,6 +232,12 @@
 
   /* Questões */
   .qlist { display: grid; gap: 14px; margin-top: 18px; }
+  /* Telas largas: questões em pares lado a lado (1|2, 3|4 … 15 sozinha à esquerda) */
+  @media (min-width: 860px) {
+    .wrap { max-width: 1240px; }
+    .qlist { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+    .q { min-width: 0; }
+  }
   .q {
     background: var(--surface);
     border: 1px solid var(--line);
@@ -416,14 +410,6 @@
   }
   .hint { margin: 0; font-size: 14px; color: var(--muted); max-width: 62ch; }
 
-  .foot {
-    margin-top: 44px;
-    padding-top: 16px;
-    border-top: 1px solid var(--line);
-    font-size: 13px;
-    color: var(--muted);
-  }
-  .foot p { margin: 0; max-width: 70ch; }
 
   @media (max-width: 520px) {
     .tab { grid-template-columns: minmax(0, 1fr); gap: 8px; padding: 12px; }
@@ -441,11 +427,7 @@
 </style>
 
 <div class="wrap">
-  <header class="masthead">
-    <p class="eyebrow">Análise e Desenvolvimento de Sistemas · simulado</p>
-    <h1>Simulado ADS</h1>
-    <p class="lead">Cada rodada sorteia 15 questões das 16 aulas da disciplina escolhida. Em Software Design, Responsive Web, Teste de Software e Dispositivos Móveis, os temas que mais caem em prova têm mais questões e saem com mais frequência. Responda todas para ver o resultado e liberar uma rodada nova. Use o botão ao lado da rodada para marcar a matéria como atual ou concluída.</p>
-  </header>
+  <h1 class="sr">Simulado ADS</h1>
 
   <details class="done-box" id="done-box">
     <summary>Matérias já concluídas <span class="done-count" id="done-count"></span></summary>
@@ -516,10 +498,6 @@
 
     <div class="finish" id="finish"></div>
   </section>
-
-  <footer class="foot">
-    <p id="foot-text"></p>
-  </footer>
 </div>
 
 <script>
@@ -814,13 +792,6 @@ var BANK = {"es": {"name": "Engenharia de Software", "code": "ES", "topics": {"1
     document.getElementById("finish").innerHTML = html;
   }
 
-  function renderFoot() {
-    document.getElementById("foot-text").textContent =
-      "Questões elaboradas a partir dos resumos de " + ORDER.map(function (k) {
-        return BANK[k].name + " (" + BANK[k].qs.length + ")";
-      }).join(", ") + ". Seu progresso fica salvo apenas neste navegador.";
-  }
-
   function measureSheet() {
     var el = document.getElementById("sheet");
     if (el) document.documentElement.style.setProperty("--sheet-h", el.offsetHeight + "px");
@@ -899,7 +870,6 @@ var BANK = {"es": {"name": "Engenharia de Software", "code": "ES", "topics": {"1
 
   window.addEventListener("resize", measureSheet);
 
-  renderFoot();
   renderAll();
 })();
 </script>
