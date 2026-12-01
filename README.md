@@ -17,3 +17,33 @@ A Vercel publica a pasta `public/` (configurado em `vercel.json`, sem build).
 ## Atualizar questões
 
 Substitua `public/index.html` pela versão nova da página e faça commit/push.
+**Atenção:** a página nova precisa levar junto o Resumo (veja abaixo), senão ele some.
+
+## Resumo (2026-11-30)
+
+O seletor **Simulado | Resumo**, logo abaixo das matérias, troca entre as questões e o resumo da matéria escolhida.
+Há resumo de **Teste de Software** e **Programação para Dispositivos Móveis**; as outras matérias mostram um aviso
+com atalho para esses dois.
+
+- Cada resumo foi feito a partir das 16 UAs (conteúdo e exercícios) e do banco de questões. São 10 blocos com peso
+  de 3 a 5 estrelas (5 = aulas "cai muito" do simulado), mapa de peso, índice preso no topo, "Teste-se" em cada
+  bloco, botão "Revisei este bloco" e uma Revisão de 5 minutos com modo treino.
+- O modo escolhido e os blocos revisados ficam no mesmo `localStorage` do simulado (`simulado-ads-v1`, campos `mode`
+  e `rev`). Quem nunca abriu o Resumo continua começando no Simulado.
+- No HTML, o resumo fica entre os comentários `resumo:css`, `resumo:modo` e `resumo:resumo`; o JavaScript está nas
+  funções `buildResumos`, `renderRev`, `renderResumo`, `renderMode`, `setMode` e `goTo`.
+
+### Regras para não regredir
+
+- Ao trocar o `index.html` por uma versão nova, leve os trechos `resumo:*` e as funções acima.
+- O mapa de peso e o índice são gerados dos atributos `data-b`, `data-w` e `data-short` de cada bloco
+  (`<section class="blk">`): bloco novo precisa deles.
+- Nada pode alargar a tela no celular: código e palavras longas quebram linha (`overflow-wrap` nas regras `.rs`) e as
+  grades de uma coluna usam `minmax(0, 1fr)`.
+- O painel do simulado não mudou: com o seletor escondido, as capturas batem pixel a pixel com a versão anterior.
+
+### O que não foi verificado
+
+- Celular de verdade: testado no Chrome com tela e toque de celular emulados, de 320 a 1440 px, claro e escuro.
+- Leitor de tela real.
+- As bolinhas do índice ficam com cerca de 25 px a 320 px (abaixo dos 44 px recomendados), igual ao cartão-resposta.

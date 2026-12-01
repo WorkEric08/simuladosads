@@ -424,6 +424,411 @@
   @media (prefers-reduced-motion: reduce) {
     * { transition: none !important; scroll-behavior: auto !important; }
   }
+/* resumo:css:start */
+  /* ===== Resumo (aba "Resumo" ao lado do Simulado) ===== */
+  :root { --warn: #8A5300; --warn-soft: #FCF0D8; --rs-nav-h: 72px; }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) { --warn: #F0B85A; --warn-soft: #33270F; }
+  }
+  :root[data-theme="dark"] { --warn: #F0B85A; --warn-soft: #33270F; }
+
+  .mode {
+    display: grid; grid-template-columns: 1fr 1fr; gap: 4px;
+    margin-top: 14px; padding: 4px;
+    border: 1px solid var(--line); border-radius: 12px; background: var(--surface-2);
+  }
+  .mode-btn {
+    min-height: 44px; padding: 8px 12px;
+    border: 1px solid transparent; border-radius: 9px;
+    background: transparent; color: var(--muted); cursor: pointer;
+    font-family: var(--font-display); font-weight: 600; font-size: 16px; line-height: 1.2;
+  }
+  .mode-btn[aria-pressed="true"] {
+    background: var(--surface); color: var(--ink);
+    border-color: var(--accent); box-shadow: inset 0 0 0 1px var(--accent);
+  }
+  @media (hover: hover) { .mode-btn:hover { color: var(--ink); } }
+
+  .rs-zone { margin-top: 18px; }
+  /* Nada alarga a tela: palavras longas quebram e código quebra em qualquer ponto */
+  .rs { overflow-wrap: break-word; }
+  .rs code { overflow-wrap: anywhere; }
+  .rs-head, .rs-cols > section, .blks, .blk-body, .blk-main, .blk-side, .cmp-col, .calc, .life, .lf, .vm, .wmap, .kv, .ck, .tl, .drill {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .rs-empty {
+    display: grid; gap: 12px; margin: 0; padding: 16px 18px;
+    border: 1px dashed var(--line-strong); border-radius: 12px; color: var(--muted); font-size: 15px;
+  }
+  .rs-empty p { margin: 0; }
+  .rs-empty b { color: var(--ink); }
+  .rs-btns { display: flex; flex-wrap: wrap; gap: 8px; }
+  .rs-pick {
+    min-height: 44px; padding: 8px 14px; border: 1px solid var(--line-strong); border-radius: 10px;
+    background: var(--surface); color: var(--ink); cursor: pointer; font-weight: 500; text-align: left;
+  }
+  @media (hover: hover) { .rs-pick:hover { border-color: var(--accent); color: var(--accent); } }
+
+  .rs-head {
+    display: grid; gap: 18px;
+    padding: clamp(18px, 4vw, 28px);
+    background: var(--surface); border: 1px solid var(--line); border-radius: 14px;
+  }
+  .rs-title {
+    margin: 4px 0 0; font-family: var(--font-display); font-weight: 700;
+    font-size: clamp(24px, 5.6vw, 32px); line-height: 1.15; letter-spacing: -.01em; text-wrap: balance;
+  }
+  .rs-lead { margin: 8px 0 0; color: var(--muted); font-size: 15.5px; max-width: 72ch; }
+  .rs-lead b { color: var(--ink); font-weight: 600; }
+  .rs-prog { display: grid; gap: 6px; }
+  .rs-prog-top {
+    display: flex; flex-wrap: wrap; justify-content: space-between; gap: 2px 12px;
+    font-family: var(--font-mono); font-size: 12.5px; color: var(--muted); font-variant-numeric: tabular-nums;
+  }
+  .rs-bar { height: 8px; border-radius: 999px; background: var(--surface-2); box-shadow: inset 0 0 0 1px var(--line); overflow: hidden; }
+  .rs-bar i { display: block; height: 100%; width: 0; border-radius: 999px; background: var(--ok); transition: width .3s; }
+  .rs-cols { display: grid; gap: 22px; }
+  .rs-cols > section { display: grid; gap: 12px; align-content: start; min-width: 0; }
+  @media (min-width: 900px) { .rs-cols { grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); } }
+  .st {
+    margin: 0; font-family: var(--font-mono); font-size: 11.5px; font-weight: 600;
+    letter-spacing: .08em; text-transform: uppercase; color: var(--muted);
+  }
+
+  /* Mapa de peso (lista de medidores) */
+  .wmap { list-style: none; margin: 0; padding: 0; display: grid; gap: 6px; }
+  .wrow {
+    width: 100%; display: grid; grid-template-columns: 28px minmax(0, 1fr) minmax(56px, 28%) 30px;
+    align-items: center; gap: 6px 10px; min-height: 44px; padding: 7px 10px;
+    border: 1px solid var(--line); border-radius: 10px; background: var(--surface);
+    text-align: left; cursor: pointer;
+  }
+  @media (hover: hover) { .wrow:hover { border-color: var(--accent); } }
+  .wlet {
+    display: grid; place-items: center; width: 28px; height: 28px; border-radius: 50%;
+    border: 1.5px solid var(--line-strong); font-family: var(--font-mono); font-size: 12.5px; font-weight: 600; color: var(--muted);
+  }
+  .wrow.is-rev .wlet { background: var(--ok); border-color: var(--ok); color: var(--bg); }
+  .wname { font-size: 14.5px; line-height: 1.3; font-weight: 500; }
+  .wbar { height: 8px; border-radius: 999px; background: var(--surface-2); box-shadow: inset 0 0 0 1px var(--line); overflow: hidden; }
+  .wbar i { display: block; height: 100%; border-radius: 999px; background: var(--accent); }
+  .wval { font-family: var(--font-mono); font-size: 12.5px; font-weight: 600; text-align: right; font-variant-numeric: tabular-nums; }
+  @media (max-width: 520px) {
+    .wrow { grid-template-columns: 28px minmax(0, 1fr) 30px; grid-template-areas: "l n v" "l b b"; }
+    .wlet { grid-area: l; } .wname { grid-area: n; } .wval { grid-area: v; } .wbar { grid-area: b; }
+  }
+
+  .how { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; counter-reset: how; }
+  .how li { display: grid; grid-template-columns: 26px minmax(0, 1fr); gap: 10px; align-items: start; font-size: 15px; line-height: 1.5; }
+  .how li::before {
+    counter-increment: how; content: counter(how);
+    display: grid; place-items: center; width: 26px; height: 26px; border-radius: 8px;
+    background: var(--accent-soft); color: var(--accent); font-family: var(--font-mono); font-size: 12px; font-weight: 600;
+  }
+  .how b { font-weight: 600; }
+
+  /* Índice preso no topo */
+  .rs-nav {
+    position: sticky; top: env(safe-area-inset-top, 0px); z-index: 5;
+    margin: 12px calc(var(--gutter) * -1) 0; padding: 10px var(--gutter) 12px;
+    background: var(--bg); border-bottom: 1px solid var(--line);
+  }
+  .rs-nav-top { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 12px; margin-bottom: 8px; }
+  .rs-nav-top .stat { margin-right: auto; }
+  .rs-dots { display: grid; grid-template-columns: repeat(var(--n, 10), minmax(0, 1fr)); gap: 4px; justify-items: center; max-width: 560px; }
+  .rs-dot {
+    width: 100%; max-width: 36px; aspect-ratio: 1; padding: 0; border-radius: 50%;
+    border: 1.5px solid var(--line-strong); background: var(--surface); color: var(--muted);
+    font-family: var(--font-mono); font-size: 12px; font-weight: 600; cursor: pointer; display: grid; place-items: center;
+  }
+  .rs-dot.w5 { border-color: var(--accent); color: var(--accent); }
+  .rs-dot.done { background: var(--ok); border-color: var(--ok); color: var(--bg); }
+  @media (hover: hover) { .rs-dot:hover { border-color: var(--accent); } }
+
+  /* Blocos */
+  .blks { display: grid; gap: 14px; margin-top: 16px; }
+  .blk {
+    background: var(--surface); border: 1px solid var(--line); border-radius: 14px;
+    padding: clamp(16px, 3.5vw, 26px); scroll-margin-top: calc(var(--rs-nav-h) + 12px); min-width: 0;
+  }
+  .blk:focus { outline: none; }
+  .blk:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+  .blk.is-rev { box-shadow: inset 4px 0 0 var(--ok); }
+  .blk-head { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 10px; }
+  .blk-tag { font-family: var(--font-mono); font-size: 12px; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; color: var(--accent); }
+  .stars { font-size: 13.5px; letter-spacing: 1px; color: var(--accent); line-height: 1; }
+  .stars .off { color: var(--line-strong); }
+  .blk-uas { font-size: 12.5px; color: var(--muted); }
+  .blk .hot { margin-left: 0; }
+  .blk-title {
+    margin: 10px 0 0; font-family: var(--font-display); font-weight: 700;
+    font-size: clamp(20px, 4.6vw, 25px); line-height: 1.2; text-wrap: balance;
+  }
+  .why { margin: 6px 0 0; font-size: 14.5px; color: var(--muted); max-width: 75ch; }
+  .blk-body { display: grid; gap: 20px; margin-top: 18px; }
+  @media (min-width: 900px) {
+    .blk-body { grid-template-columns: minmax(0, 1fr) minmax(260px, 31%); align-items: start; }
+    .blk-side { position: sticky; top: calc(var(--rs-nav-h) + 12px); }
+  }
+  .blk-main { display: grid; gap: 18px; min-width: 0; }
+  .blk-main > div { min-width: 0; }
+  .blk-side { display: grid; gap: 8px; min-width: 0; align-content: start; }
+  .h4 { margin: 0 0 10px; font-family: var(--font-display); font-size: 17.5px; font-weight: 600; line-height: 1.25; }
+  .note { margin: 10px 0 0; font-size: 14.5px; color: var(--muted); }
+  .note b { color: var(--ink); }
+  .blk p, .blk li, .blk dd { text-wrap: pretty; }
+  .hl { background: var(--accent-soft); color: var(--ink); border-radius: 4px; padding: 0 .22em; font-weight: 600; -webkit-box-decoration-break: clone; box-decoration-break: clone; }
+
+  .ck { margin: 0; padding: 0; list-style: none; display: grid; gap: 7px; }
+  .ck li { position: relative; padding-left: 18px; font-size: 15px; line-height: 1.5; }
+  .ck li::before { content: ""; position: absolute; left: 2px; top: .58em; width: 7px; height: 7px; border-radius: 2px; background: var(--accent); }
+  .ck.yes li, .ck.no li { padding-left: 22px; }
+  .ck.yes li::before, .ck.no li::before { background: none; width: auto; height: auto; top: 0; left: 0; font-weight: 700; }
+  .ck.yes li::before { content: "✓"; color: var(--ok); }
+  .ck.no li::before { content: "✗"; color: var(--bad); }
+
+  /* Cadeia com setas */
+  .chain { display: flex; align-items: stretch; gap: 6px; }
+  .ch { flex: 1 1 0; min-width: 0; display: grid; gap: 3px; align-content: start; padding: 12px; border-radius: 12px; border: 1px solid var(--line); background: var(--surface-2); }
+  .ch > b { font-family: var(--font-display); font-size: 18px; font-weight: 700; }
+  .ch > span { font-size: 14.5px; }
+  .ch > small { font-size: 13px; color: var(--muted); line-height: 1.4; }
+  .ch.key { border-color: var(--accent); background: var(--accent-soft); }
+  .arw { flex: none; display: grid; place-items: center; width: 16px; color: var(--accent); font-weight: 700; }
+  .arw::before { content: "→"; }
+  @media (max-width: 620px) {
+    .chain { flex-direction: column; }
+    .arw { width: auto; height: 16px; }
+    .arw::before { content: "↓"; }
+  }
+
+  /* Etapas numeradas */
+  .steps { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 8px; counter-reset: stp; }
+  .steps li { position: relative; display: block; padding: 12px 12px 12px 46px; border-radius: 12px; border: 1px solid var(--line); background: var(--surface-2); font-size: 14px; line-height: 1.45; min-width: 0; }
+  .steps li::before {
+    counter-increment: stp; content: counter(stp); position: absolute; left: 12px; top: 11px;
+    display: grid; place-items: center; width: 24px; height: 24px; border-radius: 50%;
+    background: var(--surface); border: 1.5px solid var(--line-strong); font-family: var(--font-mono); font-size: 12px; font-weight: 600; color: var(--muted);
+  }
+  .steps li > b:first-child { display: block; margin-bottom: 3px; font-size: 14.5px; font-weight: 600; }
+  .steps li.key { border-color: var(--accent); background: var(--accent-soft); }
+  .steps li.key::before { background: var(--accent); border-color: var(--accent); color: var(--accent-ink); }
+
+  /* Comparação em colunas */
+  .cmp { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 10px; }
+  .cmp-col { display: grid; gap: 8px; align-content: start; padding: 14px; border-radius: 12px; border: 1px solid var(--line); background: var(--surface-2); min-width: 0; }
+  .cmp-h { display: flex; align-items: center; gap: 10px; margin: 0; font-family: var(--font-display); font-size: 17px; font-weight: 700; line-height: 1.2; }
+  .cmp-q { margin: 0; font-size: 14px; color: var(--muted); }
+  .cmp-col .ck li { font-size: 14.5px; }
+  .box-ico { flex: none; width: 22px; height: 22px; border-radius: 5px; border: 2px solid var(--ink); }
+  .box-ico.white { background: var(--surface); }
+  .box-ico.black { background: var(--ink); }
+  .box-ico.gray { background: linear-gradient(90deg, var(--ink) 50%, var(--surface) 50%); }
+
+  /* Termo → definição */
+  .kv { margin: 0; display: grid; border-top: 1px solid var(--line); }
+  .kv > div { display: grid; grid-template-columns: minmax(100px, 32%) minmax(0, 1fr); gap: 3px 12px; padding: 8px 0; border-bottom: 1px solid var(--line); }
+  .kv dt { font-weight: 600; font-size: 14.5px; line-height: 1.45; }
+  .kv dd { margin: 0; font-size: 14.5px; line-height: 1.45; }
+  @media (max-width: 480px) { .kv > div { grid-template-columns: minmax(0, 1fr); } }
+
+  /* Cartões genéricos */
+  .cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(var(--min, 150px), 1fr)); gap: 8px; }
+  .card { display: block; padding: 11px 12px; border-radius: 10px; border: 1px solid var(--line); background: var(--surface-2); font-size: 14px; line-height: 1.45; min-width: 0; }
+  .card > b:first-child { display: block; margin-bottom: 3px; font-size: 14.5px; font-weight: 600; }
+  .card > b.mono:first-child { font-family: var(--font-mono); font-size: 15px; color: var(--accent); }
+  .card.key { border-color: var(--accent); background: var(--accent-soft); }
+  .card.opt { border-style: dashed; border-color: var(--line-strong); }
+  .badge { display: inline-block; margin-left: 4px; padding: 1px 8px; border-radius: 999px; background: var(--warn-soft); color: var(--warn); font-family: var(--font-mono); font-size: 10.5px; font-weight: 600; letter-spacing: .05em; text-transform: uppercase; vertical-align: 1px; }
+
+  /* Alertas */
+  .trap, .tip { margin: 0; padding: 12px 14px; border-radius: 10px; font-size: 15px; line-height: 1.5; }
+  .trap { background: var(--warn-soft); border: 1px solid var(--line); border-color: color-mix(in srgb, var(--warn) 40%, transparent); }
+  .tip { background: var(--accent-soft); border: 1px solid var(--line); border-color: color-mix(in srgb, var(--accent) 35%, transparent); }
+  .trap > b:first-child, .tip > b:first-child {
+    display: block; margin-bottom: 3px; font-family: var(--font-mono); font-size: 11.5px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase;
+  }
+  .trap > b:first-child { color: var(--warn); }
+  .tip > b:first-child { color: var(--accent); }
+
+  /* Barras ilustrativas (custo) */
+  .ramp { display: grid; grid-template-columns: max-content minmax(0, 1fr); gap: 6px 12px; align-items: center; margin-bottom: 12px; font-size: 13.5px; }
+  .ramp i { display: block; height: 10px; width: var(--p); border-radius: 999px; background: var(--accent); }
+
+  /* Régua de valor limite */
+  .ruler, .rparts { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 4px; }
+  .rc { display: grid; place-items: center; min-height: 42px; border-radius: 8px; border: 1.5px solid var(--line); background: var(--surface-2); font-family: var(--font-mono); font-size: 15px; font-weight: 600; }
+  .rc.out { border-style: dashed; border-color: var(--bad); background: var(--bad-soft); color: var(--bad); }
+  .rc.edge { border-color: var(--accent); background: var(--accent-soft); color: var(--accent); }
+  .rc.in { border-color: var(--ok); background: var(--ok-soft); color: var(--ok); }
+  .rc.gap { border-color: transparent; background: none; color: var(--muted); }
+  .rparts { margin-top: 6px; }
+  .rparts span { padding-top: 5px; border-top: 2px solid; text-align: center; font-size: 12px; font-weight: 600; line-height: 1.25; }
+  .rparts .p-out { color: var(--bad); border-color: var(--bad); }
+  .rparts .p-in { grid-column: span 5; color: var(--ok); border-color: var(--ok); }
+
+  /* Tabela de decisão */
+  .dt-wrap { overflow-x: auto; }
+  .dt { width: 100%; max-width: 560px; border-collapse: collapse; font-size: 13.5px; }
+  .dt th, .dt td { padding: 6px; text-align: center; border-bottom: 1px solid var(--line); }
+  .dt th { font-family: var(--font-mono); font-size: 12px; color: var(--muted); font-weight: 600; }
+  .dt th:first-child, .dt td:first-child { text-align: left; font-weight: 600; }
+  .dt td + td { font-family: var(--font-mono); font-weight: 600; }
+  .dt .dc { color: var(--accent); }
+  .dt tr.act td { border-top: 2px solid var(--line-strong); }
+  .dt tr.act ~ tr td { border-top: 0; }
+
+  /* Modelo V */
+  .vm { display: grid; gap: 6px; }
+  .vm-row { display: grid; grid-template-columns: minmax(0, 1fr) 22px minmax(0, 1fr); align-items: center; padding: 0 calc(var(--i, 0) * 5%); }
+  .vm-l, .vm-r, .vm-base { padding: 8px 10px; border-radius: 10px; font-size: 13.5px; line-height: 1.3; text-align: center; }
+  .vm-l { background: var(--surface-2); border: 1px solid var(--line); }
+  .vm-r { background: var(--accent-soft); border: 1px solid var(--accent); font-weight: 600; }
+  .vm-c { height: 2px; background: var(--line-strong); }
+  .vm-base { justify-self: center; min-width: 40%; background: var(--surface-2); border: 1px solid var(--line-strong); font-weight: 600; }
+  .vm-legend { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 4px 12px; margin-top: 8px; font-size: 12.5px; color: var(--muted); }
+  @media (max-width: 520px) { .vm-row { padding: 0 calc(var(--i, 0) * 2.5%); } }
+
+  /* Ciclo de vida aninhado */
+  .life { display: grid; gap: 10px; }
+  .lf { display: grid; gap: 8px; padding: 10px; border-radius: 12px; }
+  .lf1 { border: 1.5px solid var(--line-strong); }
+  .lf2 { border: 1.5px solid var(--accent); }
+  .lf3 { border: 2px solid var(--accent); background: var(--accent-soft); }
+  .lf-row { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 2px 10px; }
+  .lf-name { font-family: var(--font-mono); font-size: 11.5px; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); }
+  .lf-m { font-family: var(--font-mono); font-size: 13.5px; font-weight: 600; }
+  .lf-core { padding: 10px; border-radius: 8px; background: var(--surface); text-align: center; font-weight: 600; font-size: 14.5px; }
+
+  /* Pilha */
+  .stackv { display: grid; gap: 4px; max-width: 320px; }
+  .stackv span { padding: 8px 12px; border-radius: 8px; border: 1px solid var(--line); background: var(--surface-2); font-size: 14px; }
+  .stackv span.top { border-color: var(--accent); background: var(--accent-soft); font-weight: 600; }
+
+  /* Árvore de pastas */
+  .tree { list-style: none; margin: 0; padding: 0; display: grid; gap: 2px; }
+  .tree li { display: grid; grid-template-columns: minmax(92px, max-content) minmax(0, 1fr); gap: 4px 12px; padding: 7px 10px; border-left: 2px solid var(--line-strong); font-size: 14.5px; line-height: 1.4; }
+  .tree li.key { border-left-color: var(--accent); background: var(--accent-soft); border-radius: 0 8px 8px 0; }
+  .tree li > code:first-child { justify-self: start; }
+  @media (max-width: 400px) { .tree li { grid-template-columns: minmax(0, 1fr); } }
+
+  /* Mini telas (layouts) */
+  .frames { display: grid; grid-template-columns: repeat(auto-fit, minmax(128px, 1fr)); gap: 10px; }
+  .frame { display: grid; gap: 8px; align-content: start; padding: 10px; border-radius: 12px; border: 1px solid var(--line); background: var(--surface-2); min-width: 0; }
+  .fr-ph { position: relative; height: 116px; border-radius: 10px; border: 1.5px solid var(--line-strong); background: var(--surface); overflow: hidden; }
+  .fr-ph i {
+    position: absolute; display: grid; place-items: center; border-radius: 4px;
+    border: 1px solid var(--accent); background: var(--accent-soft); color: var(--accent);
+    font-family: var(--font-mono); font-size: 11px; font-weight: 600; font-style: normal;
+  }
+  .fr-ph s { position: absolute; background: var(--line-strong); }
+  .fr-cap { font-size: 13.5px; line-height: 1.4; }
+  .fr-cap > b:first-child { display: block; font-size: 14px; }
+
+  /* Comparação em linhas (A × B) */
+  .vs { display: grid; border: 1px solid var(--line); border-radius: 12px; overflow: hidden; }
+  .vs-row { display: grid; grid-template-columns: minmax(92px, 24%) minmax(0, 1fr) minmax(0, 1fr); }
+  .vs-row > * { padding: 9px 12px; border-top: 1px solid var(--line); font-size: 14px; line-height: 1.4; min-width: 0; }
+  .vs-row:first-child > * { border-top: 0; }
+  .vs-row > :first-child { font-size: 13px; font-weight: 600; color: var(--muted); }
+  .vs-row > * + * { border-left: 1px solid var(--line); }
+  .vs-h > * { background: var(--surface-2); font-family: var(--font-display); font-size: 15px; font-weight: 700; color: var(--ink); }
+  @media (max-width: 560px) {
+    .vs-row { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+    .vs-row > :first-child { grid-column: 1 / -1; padding-bottom: 0; border-left: 0; }
+    .vs-row > :nth-child(2) { border-top: 0; border-left: 0; }
+    .vs-row > :nth-child(3) { border-top: 0; }
+    .vs-h > :first-child { display: none; }
+    .vs-h > :nth-child(2) { border-left: 0; }
+  }
+
+  /* Chips */
+  .chips { display: flex; flex-wrap: wrap; gap: 6px; }
+  .chip { display: inline-flex; align-items: center; gap: 6px; padding: 4px 10px; border-radius: 999px; border: 1px solid var(--line); background: var(--surface-2); font-family: var(--font-mono); font-size: 12.5px; font-weight: 600; line-height: 1.3; }
+  .chip.yes { border-color: var(--ok); background: var(--ok-soft); color: var(--ok); }
+  .chip.no { border-color: var(--bad); background: var(--bad-soft); color: var(--bad); }
+  .chip.yes::before { content: "✓"; }
+  .chip.no::before { content: "✗"; }
+
+  /* Linha do tempo */
+  .tl { list-style: none; margin: 0; padding: 0; display: grid; }
+  .tl li { display: grid; grid-template-columns: 58px minmax(0, 1fr); gap: 12px; padding: 8px 0; border-top: 1px solid var(--line); font-size: 14.5px; line-height: 1.45; }
+  .tl li:first-child { border-top: 0; }
+  .tl .y { font-family: var(--font-mono); font-weight: 600; color: var(--accent); }
+
+  /* Conta em destaque */
+  .calc { display: grid; gap: 8px; padding: 14px; border-radius: 12px; border: 1.5px solid var(--accent); background: var(--surface); }
+  .calc .f { margin: 0; font-family: var(--font-mono); font-size: clamp(15px, 4.2vw, 19px); font-weight: 600; text-align: center; line-height: 1.4; }
+  .calc .ex { margin: 0; padding: 0; list-style: none; display: grid; gap: 4px; font-family: var(--font-mono); font-size: 13.5px; }
+
+  /* Código do resumo: quebra linha em vez de rolar de lado */
+  .rs pre.code { margin: 0; font-size: 12.5px; }
+  .rs pre.code code { white-space: pre-wrap; overflow-wrap: anywhere; }
+  .rs pre .c { color: var(--muted); }
+  .code-cap { margin: 0 0 6px; font-family: var(--font-mono); font-size: 11.5px; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); }
+
+  /* Teste-se (cartões de memória) */
+  .flash { border: 1px solid var(--line); border-radius: 10px; background: var(--surface); }
+  .flash[open] { border-color: var(--accent); }
+  .flash > summary {
+    list-style: none; cursor: pointer; display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 10px; align-items: center;
+    min-height: 44px; padding: 10px 12px; font-size: 14.5px; font-weight: 500; line-height: 1.4;
+  }
+  .flash > summary::-webkit-details-marker { display: none; }
+  .flash > summary::after {
+    content: "ver"; padding: 3px 9px; border-radius: 999px; background: var(--accent-soft); color: var(--accent);
+    font-family: var(--font-mono); font-size: 11px; font-weight: 600; letter-spacing: .06em; text-transform: uppercase;
+  }
+  .flash[open] > summary::after { content: "fechar"; }
+  .flash > p { margin: 0; padding: 10px 12px 12px; border-top: 1px dashed var(--line); font-size: 14.5px; line-height: 1.5; }
+  .side-hint { margin: -2px 0 2px; font-size: 13px; color: var(--muted); }
+
+  .rev-btn {
+    display: inline-flex; align-items: center; gap: 10px; justify-self: start; margin-top: 6px;
+    min-height: 44px; padding: 10px 16px; border: 1.5px solid var(--line-strong); border-radius: 10px;
+    background: var(--surface); color: var(--ink); cursor: pointer;
+    font-family: var(--font-display); font-weight: 600; font-size: 15.5px;
+  }
+  .rev-btn::before {
+    content: ""; flex: none; display: grid; place-items: center; width: 20px; height: 20px; border-radius: 6px;
+    border: 1.5px solid var(--line-strong); font-size: 13px; font-weight: 700; line-height: 1;
+  }
+  .rev-btn[aria-pressed="true"] { border-color: var(--ok); background: var(--ok-soft); }
+  .rev-btn[aria-pressed="true"]::before { content: "✓"; background: var(--ok); border-color: var(--ok); color: var(--bg); }
+  @media (hover: hover) { .rev-btn:hover { border-color: var(--ok); } }
+
+  /* Revisão de 5 minutos */
+  .blk.final { border-color: var(--accent); }
+  .drill-top { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px 14px; margin-top: 14px; }
+  .drill-top p { margin: 0; font-size: 14.5px; color: var(--muted); max-width: 60ch; }
+  .drill-toggle {
+    min-height: 44px; padding: 8px 16px; border: 1.5px solid var(--accent); border-radius: 999px;
+    background: var(--surface); color: var(--accent); cursor: pointer; font-weight: 600; font-size: 15px;
+  }
+  .drill-toggle[aria-pressed="true"] { background: var(--accent); color: var(--accent-ink); }
+  .drill { list-style: none; margin: 14px 0 0; padding: 0; display: grid; gap: 6px; counter-reset: dr; }
+  @media (min-width: 900px) { .drill { grid-template-columns: 1fr 1fr; } }
+  .drill details { height: 100%; border: 1px solid var(--line); border-radius: 10px; background: var(--surface); }
+  .drill summary {
+    list-style: none; cursor: pointer; display: grid; grid-template-columns: 28px minmax(0, 1fr); gap: 10px; align-items: start;
+    min-height: 44px; padding: 10px 12px; font-size: 14.5px; line-height: 1.45;
+  }
+  .drill summary::-webkit-details-marker { display: none; }
+  .drill summary::before {
+    counter-increment: dr; content: counter(dr); display: grid; place-items: center; width: 26px; height: 22px; border-radius: 6px;
+    background: var(--surface-2); color: var(--muted); font-family: var(--font-mono); font-size: 11.5px; font-weight: 600;
+  }
+  .drill details > p { margin: 0; padding: 0 12px 11px 50px; font-size: 14.5px; line-height: 1.45; font-weight: 600; }
+  .drill details > p::before { content: "→ "; color: var(--accent); }
+  .drill details:not([open]) summary::after { content: "toque para ver"; grid-column: 2; font-family: var(--font-mono); font-size: 11px; color: var(--accent); letter-spacing: .04em; text-transform: uppercase; }
+
+  .rs-end { display: grid; gap: 10px; justify-items: start; margin-top: 18px; }
+  .rs-end p { margin: 0; font-size: 14.5px; color: var(--muted); }
+  @media (max-width: 520px) {
+    .rs-end .redo { justify-self: stretch; }
+    .rev-btn { justify-self: stretch; justify-content: center; }
+  }
+/* resumo:css:end */
 </style>
 
 <div class="wrap">
@@ -480,6 +885,12 @@
   </div>
 
 
+<!-- resumo:modo:start -->
+  <div class="mode" id="mode" role="group" aria-label="O que mostrar">
+    <button type="button" class="mode-btn" id="mode-sim" data-mode="sim" aria-pressed="true">Simulado</button>
+    <button type="button" class="mode-btn" id="mode-res" data-mode="res" aria-pressed="false">Resumo</button>
+  </div>
+<!-- resumo:modo:end -->
   <section id="painel" role="tabpanel">
     <div class="round-row">
       <p class="round-meta" id="round-meta"></p>
@@ -498,6 +909,1827 @@
 
     <div class="finish" id="finish"></div>
   </section>
+<!-- resumo:resumo:start -->
+  <section id="resumo" class="rs-zone" hidden aria-label="Resumo da matéria">
+    <div class="rs-empty" id="rs-empty" hidden>
+      <p>Ainda não há resumo de <b id="rs-empty-name"></b>. Já estão prontos:</p>
+      <div class="rs-btns" id="rs-picks"></div>
+    </div>
+    <article class="rs" id="rs-ts" data-k="ts" hidden aria-labelledby="rs-ts-title">
+      <header class="rs-head">
+        <div>
+          <p class="eyebrow">Resumo · Teste de Software</p>
+          <h2 class="rs-title" id="rs-ts-title">O que mais cai, em 10 blocos</h2>
+          <p class="rs-lead">Montado a partir das 16 UAs (conteúdo e exercícios) e das 134 questões do simulado. Os 5 blocos <b>★★★★★</b> cobrem as aulas marcadas como <b>cai muito</b>, que aparecem em toda rodada: comece por eles.</p>
+        </div>
+        <div class="rs-prog">
+          <div class="rs-prog-top"><span class="rs-count"></span><span>marque cada bloco ao terminar</span></div>
+          <div class="rs-bar" aria-hidden="true"><i></i></div>
+        </div>
+        <div class="rs-cols">
+          <section aria-labelledby="ts-map-t">
+            <p class="st" id="ts-map-t">Mapa do que mais cai · toque para ir ao bloco</p>
+            <ol class="wmap"></ol>
+          </section>
+          <section aria-labelledby="ts-how-t">
+            <p class="st" id="ts-how-t">Como as questões aparecem</p>
+            <ol class="how">
+              <li><span><b>Conceito → nome.</b> “Qual teste leva o sistema ao ponto de ruptura?” As definições são curtas: guarde a palavra-chave de cada uma.</span></li>
+              <li><span><b>Cenário → técnica.</b> “Você é programador e testa laços e decisões…” Ache a palavra-gatilho: código, requisitos, SQL, limite, estado.</span></li>
+              <li><span><b>Conta rápida.</b> Valor limite (faixa 1 a 12 → 0, 1, 12, 13) e complexidade ciclomática (V(G) = E − N + 2).</span></li>
+              <li><span><b>Afirmativas I–IV e asserção-razão.</b> Julgue cada frase sozinha; só depois veja se a II justifica a I.</span></li>
+              <li><span><b>Distratores.</b> Absolutos (“garante”, “elimina todos os erros”, “100%”) e nomes inventados (“caixa-fonte”, “aceitação de troca”) quase sempre estão errados.</span></li>
+            </ol>
+            <p class="tip"><b>Como estudar aqui</b>Leia o bloco, responda o <b>Teste-se</b> sem abrir a resposta e marque como revisado. No fim, faça a <b>Revisão de 5 minutos</b> no modo treino e vá para o simulado.</p>
+          </section>
+        </div>
+      </header>
+
+      <nav class="rs-nav" aria-label="Blocos do resumo de Teste de Software">
+        <div class="rs-nav-top">
+          <span class="sheet-label">Blocos</span>
+          <span class="stat rs-count2"></span>
+          <button type="button" class="status-btn" data-go="ts-final">Revisão de 5 min</button>
+        </div>
+        <div class="rs-dots"></div>
+      </nav>
+
+      <div class="blks">
+
+        <section class="blk" id="ts-A" data-b="A" data-w="5" data-short="Fundamentos: erro, defeito, falha e V&amp;V" tabindex="-1" aria-labelledby="ts-A-t">
+          <header class="blk-head">
+            <span class="blk-tag">Bloco A</span>
+            <span class="stars" role="img" aria-label="Peso 5 de 5">★★★★★</span>
+            <span class="hot">cai muito</span>
+            <span class="blk-uas">UAs 01 · 03 · 08 · 09 · 10</span>
+          </header>
+          <h3 class="blk-title" id="ts-A-t">Erro → defeito → falha, verificação × validação e qualidade</h3>
+          <p class="why">Por que pesa: a cadeia erro → defeito → falha aparece em 5 UAs e V&amp;V em 4. É a base de todo o resto da matéria.</p>
+          <div class="blk-body">
+            <div class="blk-main">
+              <div>
+                <h4 class="h4">A cadeia do problema (ISTQB)</h4>
+                <div class="chain">
+                  <div class="ch"><b>Erro</b><span>ação <b>humana</b></span><small>o programador escreve <code>&lt;</code> no lugar de <code>&lt;=</code></small></div>
+                  <span class="arw" role="img" aria-label="gera um"></span>
+                  <div class="ch"><b>Defeito</b><span>fica no <b>código</b> (o bug)</span><small>a linha errada está lá, o usuário ainda não viu</small></div>
+                  <span class="arw" role="img" aria-label="que causa uma"></span>
+                  <div class="ch key"><b>Falha</b><span>aparece na <b>execução</b></span><small>resultado errado, tela azul, “divisão por zero”</small></div>
+                </div>
+              </div>
+              <p class="trap"><b>Pegadinha</b>Nem todo defeito vira falha: se a linha errada <b>nunca é executada</b>, o defeito existe, mas a falha não acontece. “Bug” é o termo genérico (erro ou defeito).</p>
+              <div>
+                <h4 class="h4">Verificação × validação</h4>
+                <div class="cmp">
+                  <div class="cmp-col">
+                    <p class="cmp-h">Verificação</p>
+                    <p class="cmp-q">“Estou construindo do jeito <b>certo</b>?”</p>
+                    <ul class="ck">
+                      <li>Confere com a <b>especificação</b> (requisitos funcionais e não funcionais)</li>
+                      <li>É o <b>teste estático</b>: inspeciona documentos, código e relatórios <b>sem executar</b></li>
+                      <li>Ex.: revisão do código por <b>outro</b> desenvolvedor</li>
+                    </ul>
+                  </div>
+                  <div class="cmp-col">
+                    <p class="cmp-h">Validação</p>
+                    <p class="cmp-q">“Estou construindo o produto <b>certo</b>?”</p>
+                    <ul class="ck">
+                      <li>Confere com a <b>necessidade e a expectativa do usuário</b></li>
+                      <li>É <b>dinâmica</b>: executa o software, da unidade ao sistema</li>
+                      <li>Ex.: cenários de teste de caixa-preta</li>
+                    </ul>
+                  </div>
+                </div>
+                <p class="note">Testagem = <b>verificação + validação</b>. A 1ª atividade, antes de V&amp;V, é o <b>estudo de viabilidade</b>: a equipe tem conhecimento (saber), habilidade (saber fazer) e atitude (querer fazer)?</p>
+              </div>
+              <p class="trap"><b>Pegadinha da UA03</b>Lá, <b>validação estática</b> é a feita com padrões e <b>ferramentas automatizadas</b>; <b>validação dinâmica</b> é feita de um jeito para cada funcionalidade, normalmente <b>manual</b>.</p>
+              <div>
+                <h4 class="h4">Quanto mais tarde, mais caro</h4>
+                <div class="ramp" role="img" aria-label="O custo de corrigir um defeito sobe a cada fase: análise, projeto, código, testes e produção">
+                  <span>Análise</span><i style="--p:10%"></i>
+                  <span>Projeto</span><i style="--p:22%"></i>
+                  <span>Código</span><i style="--p:40%"></i>
+                  <span>Testes</span><i style="--p:66%"></i>
+                  <span>Produção</span><i style="--p:100%"></i>
+                </div>
+                <ul class="ck">
+                  <li>O custo de correção sobe de forma <b>exponencial</b> nas fases finais: teste desde o início.</li>
+                  <li>Análise, verificação e testes custam <b>mais da metade</b> do projeto.</li>
+                  <li>Testes mostram a <b>presença</b> de defeitos, nunca a ausência. Se nenhum problema apareceu, o mais provável é que o teste foi mal feito.</li>
+                  <li>Para que testar: achar defeitos antes da entrega, mostrar que atende aos requisitos, <b>melhorar a qualidade</b>, a segurança e a imagem, e reduzir o tempo e o custo de correção.</li>
+                  <li>Garantia da qualidade (SQA) vai além dos testes: normas ISO e IEEE, <b>revisões técnicas</b>, auditorias, gestão de mudanças e riscos. Depois dos testes funcionais e estruturais ainda cabem revisões técnicas, especificações funcionais e não funcionais corretas e um <b>plano de teste</b>.</li>
+                </ul>
+              </div>
+              <div>
+                <h4 class="h4">Quem testa</h4>
+                <ul class="ck">
+                  <li>Quem <b>desenvolveu não deve testar</b> o próprio software (não enxerga os próprios erros). A exceção é o teste de <b>unidade</b>, feito pelo programador.</li>
+                  <li>Principal <b>causa</b> de defeitos: <b>levantamento de requisitos</b> mal feito.</li>
+                  <li>Analista de testes: planeja, executa e monitora; define os tipos de teste pelos dados de entrada; cuida da massa de dados; avalia cada ciclo. Conhece UML, modelo V, normas ISO, banco de dados e ferramentas.</li>
+                </ul>
+              </div>
+              <div>
+                <h4 class="h4">Qualidade: os 6 atributos da ISO 9126</h4>
+                <dl class="kv">
+                  <div><dt>Funcionalidade</dt><dd>faz o que foi pedido, com exatidão e segurança</dd></div>
+                  <div><dt>Confiabilidade</dt><dd>pouca falha; <b>robustez</b> = funciona até em condições <b>não previstas</b></dd></div>
+                  <div><dt>Usabilidade</dt><dd>fácil de usar (interface)</dd></div>
+                  <div><dt>Eficiência</dt><dd>bom uso de memória e processador</dd></div>
+                  <div><dt>Manutenibilidade</dt><dd>fácil de analisar, mudar e testar</dd></div>
+                  <div><dt>Portabilidade</dt><dd>passa para outro ambiente (SO, plataforma) com facilidade</dd></div>
+                </dl>
+                <p class="note">Outros fatores do material: <b>reusabilidade</b> (reaproveitar partes), <b>compatibilidade</b> (conviver com outros softwares), <b>extensibilidade</b> (aceitar mudanças), <b>correção</b> (fazer conforme os requisitos). Fatores <b>externos</b> o usuário percebe (velocidade, facilidade); <b>internos</b> são do desenvolvedor, e os externos dependem dos internos. Os fatores ISO não medem direto: dão base para medidas indiretas e um checklist.</p>
+              </div>
+              <p class="tip"><b>Macete</b>Pense na vida do software: ele precisa <b>funcionar</b>, ser <b>confiável</b>, <b>fácil de usar</b>, <b>eficiente</b>, depois receber <b>manutenção</b> e mudar de ambiente (<b>portabilidade</b>).</p>
+            </div>
+            <aside class="blk-side" aria-label="Teste-se do bloco A">
+              <p class="st">Teste-se</p>
+              <p class="side-hint">Responda de cabeça antes de abrir.</p>
+              <details class="flash"><summary><span>O programador escreveu <code>&lt;</code> no lugar de <code>&lt;=</code>. Isso é…</span></summary><p>Um <b>erro</b> (ação humana). O código errado é o <b>defeito</b>; o resultado errado na execução é a <b>falha</b>.</p></details>
+              <details class="flash"><summary><span>Uma linha com defeito nunca é executada. Há falha?</span></summary><p><b>Não.</b> O defeito existe, mas a falha não ocorre.</p></details>
+              <details class="flash"><summary><span>Inspecionar documentos e código sem executar é…</span></summary><p><b>Verificação</b> (teste estático). Validação é dinâmica e olha a necessidade do usuário.</p></details>
+              <details class="flash"><summary><span>Funcionar mesmo em condições não previstas nos requisitos é…</span></summary><p><b>Robustez</b> (confiabilidade).</p></details>
+              <details class="flash"><summary><span>Por que achar defeitos no início do projeto?</span></summary><p>Porque o <b>custo de correção cresce</b> quanto mais tarde o defeito é achado.</p></details>
+              <button type="button" class="rev-btn" aria-pressed="false"><span>Revisei este bloco</span></button>
+            </aside>
+          </div>
+        </section>
+
+        <section class="blk" id="ts-B" data-b="B" data-w="5" data-short="Caixa-branca, caixa-preta e caixa-cinza" tabindex="-1" aria-labelledby="ts-B-t">
+          <header class="blk-head">
+            <span class="blk-tag">Bloco B</span>
+            <span class="stars" role="img" aria-label="Peso 5 de 5">★★★★★</span>
+            <span class="hot">cai muito</span>
+            <span class="blk-uas">UAs 04 · 01 · 02 · 03 · 11 · 12</span>
+          </header>
+          <h3 class="blk-title" id="ts-B-t">As três abordagens: caixa-branca, caixa-preta e caixa-cinza</h3>
+          <p class="why">Por que pesa: a UA04 inteira é sobre isso e as caixas voltam em outras 5 UAs. Quase sempre a questão é um cenário: “qual abordagem é essa?”.</p>
+          <div class="blk-body">
+            <div class="blk-main">
+              <div class="cmp">
+                <div class="cmp-col">
+                  <p class="cmp-h"><span class="box-ico white" aria-hidden="true"></span>Caixa-branca</p>
+                  <p class="cmp-q">Também: <b>estrutural</b>, de estrutura, caixa de <b>vidro</b></p>
+                  <ul class="ck">
+                    <li>Olha o <b>código-fonte</b> (acesso <b>total</b> à estrutura interna)</li>
+                    <li>Feita em geral por quem <b>programou</b>; exige saber programar</li>
+                    <li>Testa condições, <b>laços</b>, decisões V/F, chamadas de função, cálculos e caminhos</li>
+                    <li>Acha: <b>cálculo errado</b>, <b>laço mal terminado</b>, comparação de tipos errada, código não usado, erro não tratado</li>
+                    <li>Contra: mudou a implementação, <b>refaz o teste</b> (prazo e custo)</li>
+                  </ul>
+                </div>
+                <div class="cmp-col">
+                  <p class="cmp-h"><span class="box-ico black" aria-hidden="true"></span>Caixa-preta</p>
+                  <p class="cmp-q">Também: <b>funcional</b>, baseada em <b>especificação</b></p>
+                  <ul class="ck">
+                    <li>Só <b>entradas e saídas</b> pela <b>interface</b>: compara o obtido com o esperado dos <b>requisitos</b></li>
+                    <li>Vantagem: <b>não precisa</b> conhecer a linguagem nem a estrutura interna</li>
+                    <li>Acha: função faltando ou errada, erro de interface, de acesso ao banco, de desempenho</li>
+                    <li>Ex.: aceita <b>data de nascimento futura</b>, deixa <b>campo obrigatório em branco</b>, aceita valor <b>fora do intervalo</b></li>
+                    <li>Contra: difícil saber se as partes críticas foram testadas</li>
+                  </ul>
+                </div>
+                <div class="cmp-col">
+                  <p class="cmp-h"><span class="box-ico gray" aria-hidden="true"></span>Caixa-cinza</p>
+                  <p class="cmp-q">Híbrido: um pouco de cada</p>
+                  <ul class="ck">
+                    <li>Acessa <b>parte</b> da estrutura: normalmente o <b>banco de dados</b> por consultas <b>SQL</b>, <b>sem ler o código</b></li>
+                    <li>Pode mudar os parâmetros das consultas SQL para ver as saídas</li>
+                    <li>Acha falha que paralisa o sistema e resultado ou cálculo errado</li>
+                    <li>Aplicação principal: <b>web services</b></li>
+                    <li>Alguns autores dizem que é só o teste de integração</li>
+                  </ul>
+                </div>
+              </div>
+              <div>
+                <h4 class="h4">Palavras-gatilho do enunciado</h4>
+                <dl class="kv">
+                  <div><dt>Código, laços, decisões, caminhos, “estrutura interna”</dt><dd><span class="hl">Caixa-branca</span></dd></div>
+                  <div><dt>Requisitos, interface, entradas e saídas, “sem ver o código”</dt><dd><span class="hl">Caixa-preta</span></dd></div>
+                  <div><dt>SQL, banco de dados, “parte da estrutura”, web services</dt><dd><span class="hl">Caixa-cinza</span></dd></div>
+                </dl>
+              </div>
+              <div>
+                <h4 class="h4">Testes que fazem parte da caixa-branca</h4>
+                <div class="cards" style="--min:160px">
+                  <div class="card"><b>Unidade</b>dados entram e saem certo? todo código roda ao menos 1 vez? erros tratados?</div>
+                  <div class="card"><b>Caminho básico</b>percorre os caminhos lógicos, do mais simples a todos</div>
+                  <div class="card"><b>Estrutura de controle</b>condicionais, laços, chamadas de função, fluxo de dados</div>
+                  <div class="card"><b>Contexto em OO</b>classes e métodos; na <b>herança</b>, o que funciona na mãe pode falhar na filha</div>
+                </div>
+              </div>
+              <p class="trap"><b>Pegadinha</b>O livro chega a dizer que a caixa-branca, sozinha, prova que o software está 100% correto. A regra geral (e a do simulado) é: <b>nenhum teste prova ausência de defeitos</b>; as abordagens se completam.</p>
+              <p class="tip"><b>Macete</b>Branca = vê tudo (código). Preta = não vê nada (só a especificação). Cinza = vê um pouco (o banco).</p>
+            </div>
+            <aside class="blk-side" aria-label="Teste-se do bloco B">
+              <p class="st">Teste-se</p>
+              <p class="side-hint">Responda de cabeça antes de abrir.</p>
+              <details class="flash"><summary><span>O testador estudou os requisitos para saber a saída de cada ação. Abordagem?</span></summary><p><b>Caixa-preta</b>.</p></details>
+              <details class="flash"><summary><span>O testador acessa e altera as consultas SQL, sem ver o código. Abordagem?</span></summary><p><b>Caixa-cinza</b>.</p></details>
+              <details class="flash"><summary><span>Outro nome da caixa-branca?</span></summary><p><b>Teste estrutural</b> (ou de estrutura, ou caixa de vidro). Caixa-preta é o teste funcional.</p></details>
+              <details class="flash"><summary><span>Principal aplicação da caixa-cinza?</span></summary><p><b>Web services</b>.</p></details>
+              <details class="flash"><summary><span>Que problemas a caixa-branca acha?</span></summary><p><b>Cálculos errados</b> e <b>laços mal finalizados</b> (estrutura interna). Campo obrigatório em branco é coisa da caixa-preta.</p></details>
+              <button type="button" class="rev-btn" aria-pressed="false"><span>Revisei este bloco</span></button>
+            </aside>
+          </div>
+        </section>
+
+        <section class="blk" id="ts-C" data-b="C" data-w="5" data-short="Níveis: unidade, integração, sistema, aceitação" tabindex="-1" aria-labelledby="ts-C-t">
+          <header class="blk-head">
+            <span class="blk-tag">Bloco C</span>
+            <span class="stars" role="img" aria-label="Peso 5 de 5">★★★★★</span>
+            <span class="hot">cai muito</span>
+            <span class="blk-uas">UAs 07 · 02 · 10 · 15</span>
+          </header>
+          <h3 class="blk-title" id="ts-C-t">Níveis de teste: unidade → integração → sistema → aceitação (+ regressão)</h3>
+          <p class="why">Por que pesa: a UA07 (cai muito) é toda sobre níveis, e eles voltam nas UAs 02, 10 e 15. O que cada nível acha é a pergunta clássica.</p>
+          <div class="blk-body">
+            <div class="blk-main">
+              <div>
+                <h4 class="h4">Modelo V: cada etapa tem o seu nível de teste</h4>
+                <div class="vm" role="img" aria-label="Modelo V: requisitos do usuário correspondem ao teste de aceitação; especificação do sistema ao teste de sistema; projeto de arquitetura ao teste de integração; projeto dos módulos ao teste de unidade; a codificação fica na base">
+                  <div class="vm-row" style="--i:0"><span class="vm-l">Requisitos do usuário</span><span class="vm-c"></span><span class="vm-r">Aceitação</span></div>
+                  <div class="vm-row" style="--i:1"><span class="vm-l">Especificação do sistema</span><span class="vm-c"></span><span class="vm-r">Sistema</span></div>
+                  <div class="vm-row" style="--i:2"><span class="vm-l">Projeto de arquitetura</span><span class="vm-c"></span><span class="vm-r">Integração</span></div>
+                  <div class="vm-row" style="--i:3"><span class="vm-l">Projeto dos módulos</span><span class="vm-c"></span><span class="vm-r">Unidade</span></div>
+                  <span class="vm-base">Codificação</span>
+                </div>
+                <div class="vm-legend" aria-hidden="true"><span>← desce: desenvolvimento</span><span>sobe: testes →</span></div>
+              </div>
+              <ol class="steps">
+                <li><b>Unidade</b>(unitário ou de módulo) menores partes <b>isoladas</b>: método, função, classe. Feito pelo <b>programador</b>, com acesso ao código; o erro é corrigido na hora. Apoio: requisitos, caso de uso e documento de arquitetura (DAS).</li>
+                <li><b>Integração</b>As partes “se encaixam”? Acha falhas de <b>comunicação e transmissão de dados</b> entre componentes (A devolve texto, B espera inteiro). Junta desenvolvedores e testadores.</li>
+                <li><b>Sistema</b>O sistema <b>todo</b>, ponta a ponta, na visão do usuário, em ambiente parecido com o real. Requisitos <b>funcionais e não funcionais</b>. Integração com <b>outros</b> sistemas é aqui. O mais usado nas empresas.</li>
+                <li class="key"><b>Aceitação</b>Último nível, com o <b>cliente</b> ou representantes dos usuários. Formal: decide se aceita. <b>Não</b> busca defeitos: dá confiança e confirma o que foi pedido.</li>
+              </ol>
+              <div class="cmp">
+                <div class="cmp-col">
+                  <p class="cmp-h">Regressão</p>
+                  <p class="cmp-q">Também: teste <b>decorrente de mudança</b></p>
+                  <ul class="ck">
+                    <li>Depois de cada mudança, <b>repete os testes de todo o software</b> (ou das partes críticas)</li>
+                    <li>O sistema “regrediu” se surgiu erro novo ou voltou um erro já corrigido</li>
+                    <li>Motivo mais comum: <b>nova funcionalidade</b> (também correção de erro e alteração)</li>
+                    <li>Contra: <b>demorado</b> (custo e prazo) → planejar e <b>automatizar</b></li>
+                  </ul>
+                </div>
+                <div class="cmp-col">
+                  <p class="cmp-h">Tipos de aceitação</p>
+                  <ul class="ck">
+                    <li><b>Do usuário</b>: representantes simulam a rotina</li>
+                    <li><b>De entrega</b>: uma equipe recebe o módulo de outra e confere</li>
+                    <li><b>De contrato e regulamento</b>: no início; cláusulas do contrato e leis ou normas</li>
+                    <li>Versões: <b>alfa</b> = usuários internos · <b>beta</b> = grupo limitado de usuários externos · <b>aceitação</b> = cliente final</li>
+                  </ul>
+                </div>
+              </div>
+              <div>
+                <h4 class="h4">TDD: o teste nasce antes do código</h4>
+                <ol class="steps">
+                  <li><b>Red</b>escreve um teste que <b>falha</b> (a função ainda não existe)</li>
+                  <li><b>Green</b>escreve o código <b>mínimo</b> para o teste passar</li>
+                  <li><b>Refactor</b>melhora o código sem mudar o comportamento</li>
+                </ol>
+              </div>
+              <div>
+                <h4 class="h4">O que o teste unitário verifica (UA15)</h4>
+                <dl class="kv">
+                  <div><dt>Interface</dt><dd>a informação <b>entra e sai</b> certo da unidade?</dd></div>
+                  <div><dt>Estruturas de dados locais</dt><dd>os dados continuam íntegros? (ex.: gravar certo no banco ao incluir, alterar e excluir)</dd></div>
+                  <div><dt>Condições-limite</dt><dd>funciona nos limites dos campos e laços?</dd></div>
+                  <div><dt>Caminhos independentes</dt><dd>cada controle, laço e condição roda?</dd></div>
+                  <div><dt>Caminhos de manipulação de erro</dt><dd>a mensagem de erro é clara, diz o que fazer e <b>não derruba</b> o sistema?</dd></div>
+                </dl>
+                <p class="note">Automatizados, os unitários <b>evitam regressão</b>, incentivam a <b>refatoração</b> e servem de <b>documentação</b>. O custo é o tempo extra do programador.</p>
+              </div>
+              <p class="trap"><b>Pegadinhas</b>Aceitação <b>não</b> procura defeitos. Regressão testa <b>tudo</b> de novo, não só a parte nova. Integração entre partes do <b>próprio</b> software é teste de integração; com <b>outros</b> sistemas é teste de sistema.</p>
+            </div>
+            <aside class="blk-side" aria-label="Teste-se do bloco C">
+              <p class="st">Teste-se</p>
+              <p class="side-hint">Responda de cabeça antes de abrir.</p>
+              <details class="flash"><summary><span>A função A devolve texto e a B espera um inteiro. Qual nível acha isso?</span></summary><p><b>Integração</b> (transmissão de dados entre partes).</p></details>
+              <details class="flash"><summary><span>Teste ponta a ponta, requisitos funcionais e não funcionais, ambiente real?</span></summary><p><b>Sistema</b>.</p></details>
+              <details class="flash"><summary><span>Uma equipe recebe o módulo de outra e confere. Que teste é?</span></summary><p><b>Aceitação de entrega</b>.</p></details>
+              <details class="flash"><summary><span>No TDD, o que acontece no green?</span></summary><p>Implementa o <b>código mínimo</b> que faz o teste passar.</p></details>
+              <details class="flash"><summary><span>Testar se os dados gravam certo no banco ao incluir, alterar e excluir é testar…</span></summary><p>A <b>estrutura de dados locais</b> da unidade.</p></details>
+              <details class="flash"><summary><span>Versão para um grupo limitado de usuários externos?</span></summary><p><b>Beta</b> (alfa é interna).</p></details>
+              <button type="button" class="rev-btn" aria-pressed="false"><span>Revisei este bloco</span></button>
+            </aside>
+          </div>
+        </section>
+
+        <section class="blk" id="ts-D" data-b="D" data-w="5" data-short="Tipos: carga, estresse, regressão, usabilidade…" tabindex="-1" aria-labelledby="ts-D-t">
+          <header class="blk-head">
+            <span class="blk-tag">Bloco D</span>
+            <span class="stars" role="img" aria-label="Peso 5 de 5">★★★★★</span>
+            <span class="hot">cai muito</span>
+            <span class="blk-uas">UAs 03 · 01 · 09 · 10</span>
+          </header>
+          <h3 class="blk-title" id="ts-D-t">Tipos de teste: qual teste para qual situação</h3>
+          <p class="why">Por que pesa: a UA03 (cai muito) é um catálogo de tipos e a UA01 repete a lista. A questão descreve a situação e pede o nome.</p>
+          <div class="blk-body">
+            <div class="blk-main">
+              <div>
+                <h4 class="h4">A família da performance</h4>
+                <div class="cards" style="--min:150px">
+                  <div class="card"><b>Carga</b>uso <b>normal</b>: tempo de resposta, usuários simultâneos</div>
+                  <div class="card key"><b>Estresse</b>leva ao <b>limite</b>: em que ponto ele <b>quebra</b> (ruptura)?</div>
+                  <div class="card"><b>Estabilidade</b>continua bem depois de <b>muito tempo</b> ligado?</div>
+                  <div class="card"><b>Volume</b>quanto <b>dado ou tráfego</b> aguenta (define os limites usados no estresse)</div>
+                </div>
+              </div>
+              <div>
+                <h4 class="h4">Situação → tipo</h4>
+                <dl class="kv">
+                  <div><dt>Repete tudo a cada versão para ver se algo que funcionava quebrou</dt><dd><span class="hl">Regressão</span></dd></div>
+                  <div><dt>Usuários reais usam e analistas anotam as dificuldades</dt><dd><span class="hl">Usabilidade</span> (feito por <b>usuários</b>, não por analistas)</dd></div>
+                  <div><dt>Só os perfis autorizados acessam os dados</dt><dd><span class="hl">Segurança</span></dd></div>
+                  <div><dt>Instala em hardware, SO, memória e rede diferentes</dt><dd><span class="hl">Instalação</span></dd></div>
+                  <div><dt>Funciona no hardware <b>para o qual foi planejado</b></dt><dd><span class="hl">Configuração</span></dd></div>
+                  <div><dt>Faz exatamente o que deveria (casos de uso)</dt><dd><span class="hl">Funcional</span></dd></div>
+                  <div><dt>Uma mudança causou falha no todo?</dt><dd><span class="hl">Manutenção</span></dd></div>
+                  <div><dt>Resistência a falhas (robustez)</dt><dd><span class="hl">Integridade</span> de sistema</dd></div>
+                  <div><dt>Pronto para produção, por alguém indicado pelo cliente</dt><dd><span class="hl">Aceitação</span></dd></div>
+                </dl>
+              </div>
+              <p class="trap"><b>Pegadinhas</b><b>Carga</b> = condições normais; <b>estresse</b> = até quebrar; <b>estabilidade</b> = tempo longo. <b>Instalação</b> = vários ambientes; <b>configuração</b> = o hardware planejado. Na UA10 as definições mudam (estresse = muitos usuários ao mesmo tempo; carga = máximo de dados): na dúvida, estresse é sempre “levar ao limite”.</p>
+              <div>
+                <h4 class="h4">Usabilidade na prática (UA01)</h4>
+                <p class="note" style="margin-top:0">Mostrar o sistema a um <b>usuário</b>, pedir que faça uma tarefa e <b>observar</b> as reações: erros cometidos, dificuldades e eficiência. Questionário ou opinião em grupo não é o teste de usabilidade descrito.</p>
+              </div>
+              <p class="tip"><b>Macete</b>Nos tipos, a palavra do enunciado entrega a resposta: “ruptura/limite” → estresse; “longo período” → estabilidade; “nova versão/voltou o erro” → regressão; “hardware planejado” → configuração.</p>
+            </div>
+            <aside class="blk-side" aria-label="Teste-se do bloco D">
+              <p class="st">Teste-se</p>
+              <p class="side-hint">Responda de cabeça antes de abrir.</p>
+              <details class="flash"><summary><span>Ver se o software continua bem depois de muito tempo de uso?</span></summary><p><b>Estabilidade</b>.</p></details>
+              <details class="flash"><summary><span>Levar o sistema até o ponto de ruptura?</span></summary><p><b>Estresse</b>.</p></details>
+              <details class="flash"><summary><span>Funciona no hardware para o qual foi planejado?</span></summary><p><b>Configuração</b>.</p></details>
+              <details class="flash"><summary><span>Testar tudo de novo para ver se erros corrigidos voltaram?</span></summary><p><b>Regressão</b>.</p></details>
+              <details class="flash"><summary><span>Quem executa o teste de usabilidade?</span></summary><p>Os <b>usuários</b>; os analistas acompanham e documentam.</p></details>
+              <button type="button" class="rev-btn" aria-pressed="false"><span>Revisei este bloco</span></button>
+            </aside>
+          </div>
+        </section>
+
+        <section class="blk" id="ts-E" data-b="E" data-w="5" data-short="Técnicas de caixa-preta (valor limite…)" tabindex="-1" aria-labelledby="ts-E-t">
+          <header class="blk-head">
+            <span class="blk-tag">Bloco E</span>
+            <span class="stars" role="img" aria-label="Peso 5 de 5">★★★★★</span>
+            <span class="hot">cai muito</span>
+            <span class="blk-uas">UAs 11 · 13</span>
+          </header>
+          <h3 class="blk-title" id="ts-E-t">Técnicas de caixa-preta: partição, valor limite, tabela de decisão, estados e caso de uso</h3>
+          <p class="why">Por que pesa: a UA11 (cai muito) traz contas que viram ponto fácil, e a UA13 é só tabela de decisão.</p>
+          <div class="blk-body">
+            <div class="blk-main">
+              <div>
+                <h4 class="h4">Campo “mês” aceita de 1 a 12</h4>
+                <div class="ruler" role="img" aria-label="Régua: 0 fora; 1 limite; 2 dentro; reticências; 11 dentro; 12 limite; 13 fora">
+                  <span class="rc out">0</span><span class="rc edge">1</span><span class="rc in">2</span><span class="rc gap">…</span><span class="rc in">11</span><span class="rc edge">12</span><span class="rc out">13</span>
+                </div>
+                <div class="rparts" aria-hidden="true"><span class="p-out">fora</span><span class="p-in">dentro: 1 a 12</span><span class="p-out">fora</span></div>
+                <dl class="kv" style="margin-top:12px">
+                  <div><dt>Valor limite</dt><dd>bordas válidas e logo fora: <span class="hl">0, 1, 12 e 13</span></dd></div>
+                  <div><dt>Variação de 3 valores</dt><dd>fora, na borda e dentro: <span class="hl">0, 1, 2 e 11, 12, 13</span></dd></div>
+                  <div><dt>Partição de equivalência</dt><dd>1 valor de cada classe: abaixo (ex.: −3), dentro (ex.: 6), acima (ex.: 20); também inválidos: número real, letras (“XPTO”)</dd></div>
+                </dl>
+              </div>
+              <div>
+                <h4 class="h4">Quantas classes de equivalência?</h4>
+                <div class="cards" style="--min:150px">
+                  <div class="card key"><b>Intervalo de valores</b>1 válida + 2 inválidas</div>
+                  <div class="card"><b>Valor específico</b>1 válida + 2 inválidas</div>
+                  <div class="card"><b>Membro de um conjunto</b>1 válida + 1 inválida</div>
+                  <div class="card"><b>Booleano</b>1 válida + 1 inválida</div>
+                </div>
+                <p class="note">Ex. da UA11: ano válido de 1899 a 2019 → testar <b>1898</b> (abaixo), <b>1987</b> (dentro) e <b>2020</b> (acima).</p>
+              </div>
+              <div>
+                <h4 class="h4">Tabela de decisão (UA13)</h4>
+                <div class="dt-wrap">
+                  <table class="dt">
+                    <caption class="sr">Tabela de decisão minimizada: 4 regras viram 4 casos de teste</caption>
+                    <thead><tr><th scope="col">Condição</th><th scope="col">R1</th><th scope="col">R2</th><th scope="col">R3</th><th scope="col">R4</th></tr></thead>
+                    <tbody>
+                      <tr><td>A1 = 10</td><td>F</td><td>F</td><td>F</td><td>T</td></tr>
+                      <tr><td>A2 = 20</td><td>F</td><td>F</td><td>T</td><td class="dc">—</td></tr>
+                      <tr><td>A3 = 30</td><td>F</td><td>T</td><td class="dc">—</td><td class="dc">—</td></tr>
+                      <tr class="act"><td>Ação executada</td><td>nenhuma</td><td>3</td><td>2</td><td>1</td></tr>
+                    </tbody>
+                  </table>
+                </div>
+                <ul class="ck" style="margin-top:10px">
+                  <li>Partes: <b>condições, ações, combinações e regras</b>. Cada <b>coluna</b> = uma regra = <b>um caso de teste</b>.</li>
+                  <li><b>“—” = don't care</b>: o valor daquela condição não importa.</li>
+                  <li><b>Minimizar</b> = mesclar ou eliminar colunas com combinações que levam à <b>mesma ação</b> (8 colunas viraram 4 → 4 casos de teste).</li>
+                  <li>Fluxo: selecionar → analisar → <b>estabilizar/minimizar</b> → criar os casos (1 por coluna) → agrupar.</li>
+                  <li>Indicada para regras de negócio com <b>várias condições combinadas</b> (maioridade, desconto por idade e tipo de cliente). É <b>caixa-preta</b>.</li>
+                  <li>As primeiras técnicas desse tipo (anos 1970) usavam <b>grafos de causa e efeito</b>.</li>
+                </ul>
+              </div>
+              <div class="cards" style="--min:200px">
+                <div class="card"><b>Transição de estados</b>a ação depende do <b>estado atual</b>: caixa eletrônico bloqueia o cartão após 3 senhas erradas; relógio com modos cronômetro, despertador e hora.</div>
+                <div class="card"><b>Caso de uso</b>vem do caso de uso ou do cenário de negócio; tem <b>pré-condições e pós-condições</b>, fluxo principal e alternativo; ajuda no <b>aceite</b> do cliente.</div>
+              </div>
+              <p class="note">Os critérios não dizem o que é crítico: priorize as funções críticas com analistas e stakeholders. Fontes do teste: manuais, casos de uso e documento de requisitos. Pode ser automatizado em Java com <b>Selenium WebDriver + Geckodriver</b> (abre o Firefox e faz uma busca), ótimo para regressão.</p>
+              <p class="trap"><b>Pegadinhas</b>Valor limite <b>não</b> é testar o meio da faixa (1, 6 e 12). Tabela de decisão é <b>funcional</b>, não caixa-branca. Minimizar <b>não</b> é apagar condições falsas.</p>
+            </div>
+            <aside class="blk-side" aria-label="Teste-se do bloco E">
+              <p class="st">Teste-se</p>
+              <p class="side-hint">Responda de cabeça antes de abrir.</p>
+              <details class="flash"><summary><span>Campo aceita de 1 a 12. Valores do valor limite?</span></summary><p><b>0, 1, 12 e 13</b>.</p></details>
+              <details class="flash"><summary><span>Entrada booleana: quantas classes?</span></summary><p><b>1 válida e 1 inválida</b>. Intervalo: 1 válida e 2 inválidas.</p></details>
+              <details class="flash"><summary><span>Tabela minimizada com 4 colunas gera quantos casos?</span></summary><p><b>4</b> (um por coluna/regra).</p></details>
+              <details class="flash"><summary><span>Bloquear o cartão depois de 3 senhas erradas: qual critério?</span></summary><p><b>Transição de estados</b>.</p></details>
+              <details class="flash"><summary><span>O que significa “—” na tabela de decisão?</span></summary><p><b>Don't care</b>: o valor da condição não importa.</p></details>
+              <details class="flash"><summary><span>Caso de teste por caso de uso precisa ter…</span></summary><p><b>Pré-condições e pós-condições</b>.</p></details>
+              <button type="button" class="rev-btn" aria-pressed="false"><span>Revisei este bloco</span></button>
+            </aside>
+          </div>
+        </section>
+
+        <section class="blk" id="ts-F" data-b="F" data-w="4" data-short="Caixa-branca: complexidade ciclomática" tabindex="-1" aria-labelledby="ts-F-t">
+          <header class="blk-head">
+            <span class="blk-tag">Bloco F</span>
+            <span class="stars" role="img" aria-label="Peso 4 de 5">★★★★<span class="off">★</span></span>
+            <span class="blk-uas">UA 12</span>
+          </header>
+          <h3 class="blk-title" id="ts-F-t">Técnicas de caixa-branca: grafo de fluxo, complexidade ciclomática e caminhos</h3>
+          <p class="why">Por que pesa: cai como conta. Sabendo a fórmula, é ponto garantido.</p>
+          <div class="blk-body">
+            <div class="blk-main">
+              <div class="calc">
+                <p class="st">Complexidade ciclomática (McCabe, 1976)</p>
+                <p class="f">V(G) = E − N + 2 = P + 1 = nº de regiões</p>
+                <ul class="ex">
+                  <li>E = arestas · N = nós · P = nós predicados (decisões)</li>
+                  <li>11 arestas e 9 nós → 11 − 9 + 2 = <b>4</b></li>
+                  <li>3 decisões → 3 + 1 = <b>4</b></li>
+                  <li>16 arestas e 14 nós → <b>4</b></li>
+                </ul>
+                <p class="note" style="margin:0">Resultado = número de <b>caminhos independentes</b> do conjunto base = <b>limite máximo</b> de testes do caminho básico. Também aponta os módulos com mais chance de erro.</p>
+              </div>
+              <dl class="kv">
+                <div><dt>Grafo de fluxo</dt><dd>“grafo de programa”: <b>notação</b> do fluxo de controle (nós e arestas). <b>Não</b> é critério nem técnica de teste. Sai do fluxograma ou do código.</dd></div>
+                <div><dt>Caminho básico</dt><dd>técnica de <b>Thomas J. McCabe</b>: faz cada comando rodar ao menos 1 vez e cada condição dar V e F.</dd></div>
+                <div><dt>Caminho independente</dt><dd>tem pelo menos <b>uma aresta nova</b> (um comando ou condição ainda não percorrido).</dd></div>
+                <div><dt>Estrutura de controle</dt><dd>complementa o caminho básico: condições, laços e fluxo de dados.</dd></div>
+                <div><dt>Teste de condição</dt><dd>exercita as <b>condições lógicas</b> (booleanas simples ou compostas) nos resultados <b>V e F</b>. Acha erro de operador booleano, de variável booleana, de parênteses, de operador relacional e de expressão aritmética.</dd></div>
+              </dl>
+              <div>
+                <h4 class="h4">Teste de ciclo (laços)</h4>
+                <div class="cards" style="--min:150px">
+                  <div class="card"><b>Simples</b>pular o laço, passar 1 vez, 2 vezes… até o máximo</div>
+                  <div class="card key"><b>Aninhados</b>abordagem de <b>Beizer</b>: começa pelo <b>mais interno</b>, com os externos no mínimo</div>
+                  <div class="card"><b>Concatenados</b>como os simples; se dependem um do outro, como aninhados</div>
+                  <div class="card"><b>Desestruturados</b>redesenhar ou refatorar antes de testar</div>
+                </div>
+              </div>
+              <div>
+                <h4 class="h4">Fluxo de dados: como a variável é usada</h4>
+                <div class="cards" style="--min:150px">
+                  <div class="card"><b>Definição</b>recebe um valor (<code>x = 5</code>)</div>
+                  <div class="card"><b>Uso computacional</b>entra num cálculo (<code>y = x * 2</code>)</div>
+                  <div class="card key"><b>Uso predicativo</b>está numa condição (<code>if (x &gt; 0)</code>)</div>
+                </div>
+                <p class="note">Critérios: <b>todas as definições</b> (o mais básico: cada variável exercitada ao menos 1 vez) e <b>todos os usos</b>.</p>
+              </div>
+              <p class="tip"><b>Curiosidade que cai</b>Para Schach, “caixa-branca” não faz sentido: uma caixa branca é tão opaca quanto uma preta. O certo seria <b>caixa transparente</b>. A técnica é mais usada nos testes de <b>unidade e integração</b>.</p>
+            </div>
+            <aside class="blk-side" aria-label="Teste-se do bloco F">
+              <p class="st">Teste-se</p>
+              <p class="side-hint">Responda de cabeça antes de abrir.</p>
+              <details class="flash"><summary><span>Grafo com 11 arestas e 9 nós. V(G)?</span></summary><p><b>4</b> (11 − 9 + 2).</p></details>
+              <details class="flash"><summary><span>Código com 3 nós predicados. V(G)?</span></summary><p><b>4</b> (3 + 1).</p></details>
+              <details class="flash"><summary><span>Variável usada dentro de um if tem uso…</span></summary><p><b>Predicativo</b>.</p></details>
+              <details class="flash"><summary><span>Laços aninhados: por onde começar?</span></summary><p>Pelo <b>mais interno</b>, com os externos nos valores mínimos (Beizer).</p></details>
+              <details class="flash"><summary><span>O grafo de fluxo é um critério de teste?</span></summary><p><b>Não</b>: é uma notação para representar o fluxo de controle.</p></details>
+              <button type="button" class="rev-btn" aria-pressed="false"><span>Revisei este bloco</span></button>
+            </aside>
+          </div>
+        </section>
+
+        <section class="blk" id="ts-G" data-b="G" data-w="4" data-short="Processo, plano, IEEE 829 e PMBOK" tabindex="-1" aria-labelledby="ts-G-t">
+          <header class="blk-head">
+            <span class="blk-tag">Bloco G</span>
+            <span class="stars" role="img" aria-label="Peso 4 de 5">★★★★<span class="off">★</span></span>
+            <span class="blk-uas">UAs 05 · 06 · 02 · 03</span>
+          </header>
+          <h3 class="blk-title" id="ts-G-t">Processo de teste, plano, IEEE 829, PMBOK e casos de teste</h3>
+          <p class="why">Por que pesa: a UA05 cobra os documentos da IEEE 829 e as fases do PMBOK (com afirmativas e asserção-razão), e as etapas do processo caem em 3 UAs.</p>
+          <div class="blk-body">
+            <div class="blk-main">
+              <div>
+                <h4 class="h4">Duas listas de etapas que a prova separa</h4>
+                <div class="cmp">
+                  <div class="cmp-col">
+                    <p class="cmp-h">Processo de testes (BSTQB · UA02)</p>
+                    <ol class="steps" style="grid-template-columns:minmax(0,1fr)">
+                      <li><b>Planejamento e controle</b>1ª etapa, base de tudo: cria o <b>plano de teste</b>; o controle acompanha o processo todo</li>
+                      <li class="key"><b>Análise e modelagem</b>cria <b>casos e scripts</b>, ajusta o ambiente, rastreia requisito ↔ caso</li>
+                      <li><b>Implementação e execução</b>organiza em suítes e executa</li>
+                      <li><b>Avaliação dos critérios de saída e relatórios</b></li>
+                      <li><b>Encerramento</b>junta dados, testware e lições</li>
+                    </ol>
+                  </div>
+                  <div class="cmp-col">
+                    <p class="cmp-h">Estágios do teste (Pressman · UA03)</p>
+                    <ol class="steps" style="grid-template-columns:minmax(0,1fr)">
+                      <li><b>Planejamento</b>estratégia e plano</li>
+                      <li><b>Preparação</b>o <b>ambiente</b>: equipamentos, rede, pessoal, ferramentas</li>
+                      <li><b>Procedimentos iniciais</b><b>acordo</b> entre as partes</li>
+                      <li class="key"><b>Especificação</b>elaborar e revisar os <b>casos de teste</b> e os roteiros (manuais) e scripts (automáticos)</li>
+                      <li><b>Execução</b>executa e registra (relatórios)</li>
+                      <li><b>Entrega</b>conclui e entrega a parte ou o todo</li>
+                    </ol>
+                  </div>
+                </div>
+                <p class="trap" style="margin-top:10px"><b>Pegadinha</b>“Em que etapa se elaboram os casos de teste?” → <b>Especificação</b> (estágios) ou <b>Análise e modelagem</b> (processo BSTQB). Veja qual lista o enunciado usa.</p>
+              </div>
+              <div>
+                <p class="note" style="margin:0 0 10px">O planejamento é a <b>referência que orienta</b> os testadores: o que testar em cada momento, recursos, técnicas, como testar e que relatório gerar. Deve acontecer antes da codificação, com os requisitos levantados.</p>
+                <h4 class="h4">Os 3 documentos básicos</h4>
+                <div class="cards" style="--min:160px">
+                  <div class="card key"><b>Plano de teste</b>o que será e o que <b>não</b> será testado (e por quê), escopo, recursos, riscos, critérios, responsáveis</div>
+                  <div class="card"><b>Caso de teste</b>teste detalhado de <b>uma parte</b>: entradas, condições, resultado esperado</div>
+                  <div class="card"><b>Roteiro de teste</b>o <b>passo a passo</b> para executar um ou mais casos</div>
+                </div>
+              </div>
+              <div>
+                <h4 class="h4">IEEE 829: padrão de documentação de teste</h4>
+                <p class="note" style="margin:0 0 10px">Padroniza o <b>formato</b> dos documentos. Não obriga a usar todos nem define o conteúdo. Sugere 8 documentos:</p>
+                <dl class="kv">
+                  <div><dt>Plano de testes</dt><dd>o <b>mais importante</b>: o norte dos demais (escopo, recursos, abordagem, riscos, critérios de aceitação e de suspensão, aprovações)</dd></div>
+                  <div><dt>Especificações</dt><dd>do <b>projeto de teste</b> (o que testar), dos <b>casos de teste</b> (entradas e saídas esperadas) e dos <b>procedimentos</b> (passo a passo)</dd></div>
+                  <div><dt>Diário de teste</dt><dd>registro <b>cronológico</b> dos detalhes; vira histórico para aprender</dd></div>
+                  <div><dt>Relatório de incidentes</dt><dd>todo evento ou problema que exige <b>avaliação posterior</b>, detalhado para reproduzir o erro</dd></div>
+                  <div><dt>Relatório de resumo</dt><dd>os resultados, de forma resumida</dd></div>
+                  <div><dt>Relatório de encaminhamento de itens</dt><dd>quando <b>equipes diferentes</b> testam partes diferentes: o que foi enviado e para qual equipe</dd></div>
+                </dl>
+                <p class="note">Os outros dois: guia de elaboração e processos de elaboração dos documentos. Etapas da norma: preparação, execução e registro.</p>
+              </div>
+              <div>
+                <h4 class="h4">PMBOK: teste como projeto independente</h4>
+                <ol class="steps">
+                  <li><b>Iniciação</b>define e <b>autoriza</b></li>
+                  <li><b>Planejamento</b>estratégias e escopo</li>
+                  <li><b>Execução</b>recruta pessoas e recursos</li>
+                  <li class="key"><b>Monitoramento e controle</b>está sendo feito <b>conforme o planejado</b>?</li>
+                  <li><b>Encerramento</b><b>formaliza a aceitação</b> dos resultados</li>
+                </ol>
+                <p class="note">Ver o teste como projeto próprio dá <b>credibilidade</b>; o PMBOK não padroniza documentos. 10 áreas: escopo (inclusive o que fica <b>fora</b>), custos, tempo, qualidade, integração, RH, comunicação, riscos (ameaças e oportunidades), aquisições e partes interessadas.</p>
+              </div>
+              <div>
+                <h4 class="h4">Casos de teste a partir da UML (UA06)</h4>
+                <ul class="ck">
+                  <li>Caso de teste tem: <b>resumo, pré-condições</b> (ex.: estar logado), <b>entradas</b> (válidas e inválidas), <b>ação, resultados esperados e pós-condições</b>.</li>
+                  <li>Diagrama de caso de uso (visão do <b>usuário</b>): <b>cenário, ator</b> (boneco), <b>caso de uso</b> (<b>elipse</b>) e <b>comunicação</b> (traço ou seta).</li>
+                  <li>Caso de uso → caso de teste: ache o fluxo básico e os alternativos, faça <b>1 caso por cenário</b>, crie a massa de dados válidos e inválidos, documente.</li>
+                  <li>Resultado de um caso: <b>positivo</b> (atende) ou <b>negativo</b> (só atende com certas entradas).</li>
+                  <li>UML é linguagem de <b>modelagem</b>, não de programação. Requisito funcional = <b>o que</b> faz (verbo no infinitivo); não funcional = <b>como</b> faz (facilidade, portabilidade, memória).</li>
+                </ul>
+              </div>
+              <p class="tip"><b>Asserção-razão</b>Julgue I e II separadamente; só depois veja se II <b>justifica</b> I. Ex. da UA05: I “o encaminhamento de itens mostra o que precisa de nova verificação” (V) PORQUE II “ele define o escopo e os papéis” (F: isso é o plano) → <b>I verdadeira, II falsa</b>.</p>
+            </div>
+            <aside class="blk-side" aria-label="Teste-se do bloco G">
+              <p class="st">Teste-se</p>
+              <p class="side-hint">Responda de cabeça antes de abrir.</p>
+              <details class="flash"><summary><span>Documento da IEEE 829 que registra problemas para avaliação posterior?</span></summary><p><b>Relatório de incidentes de teste</b>. O diário é só cronológico.</p></details>
+              <details class="flash"><summary><span>Várias equipes testam partes diferentes. Qual documento?</span></summary><p><b>Relatório de encaminhamento de itens de teste</b>.</p></details>
+              <details class="flash"><summary><span>Fase do PMBOK que confere se está conforme o planejado?</span></summary><p><b>Monitoramento e controle</b>.</p></details>
+              <details class="flash"><summary><span>Em que estágio se elaboram os casos de teste?</span></summary><p><b>Especificação</b>.</p></details>
+              <details class="flash"><summary><span>Primeira atividade do processo de testes (BSTQB)?</span></summary><p><b>Planejamento e controle</b>.</p></details>
+              <details class="flash"><summary><span>Como o caso de uso aparece no diagrama?</span></summary><p>Como uma <b>elipse</b> (o ator é um boneco).</p></details>
+              <button type="button" class="rev-btn" aria-pressed="false"><span>Revisei este bloco</span></button>
+            </aside>
+          </div>
+        </section>
+
+        <section class="blk" id="ts-H" data-b="H" data-w="4" data-short="Ferramentas: JUnit, Selenium, Robot" tabindex="-1" aria-labelledby="ts-H-t">
+          <header class="blk-head">
+            <span class="blk-tag">Bloco H</span>
+            <span class="stars" role="img" aria-label="Peso 4 de 5">★★★★<span class="off">★</span></span>
+            <span class="blk-uas">UAs 08 · 15 · 16 · 02 · 09</span>
+          </header>
+          <h3 class="blk-title" id="ts-H-t">Automação e ferramentas: JUnit, TestLink, Selenium, Robot Framework</h3>
+          <p class="why">Por que pesa: três UAs de peso 4 cobram “qual ferramenta faz o quê” e “o que vale automatizar”.</p>
+          <div class="blk-body">
+            <div class="blk-main">
+              <div>
+                <h4 class="h4">Ferramenta → para quê</h4>
+                <dl class="kv">
+                  <div><dt>JUnit</dt><dd>teste <b>unitário</b> (e de regressão) em <b>Java</b>; família <b>xUnit</b></dd></div>
+                  <div><dt>NUnit · PHPUnit</dt><dd>unitário em <b>C#</b> · em <b>PHP</b></dd></div>
+                  <div><dt>Jest · Mocha · Jasmine · QUnit</dt><dd><b>JavaScript</b>. Jest é do <b>Facebook</b>: simples e rápido, roda primeiro os testes que falharam. QUnit é usado pelo jQuery.</dd></div>
+                  <div><dt>RSpec · Minitest</dt><dd><b>Ruby</b> (orientados a comportamento)</dd></div>
+                  <div><dt>Pytest · Locust</dt><dd><b>Python</b>: Pytest = unitário e funcional; <b>Locust = teste de carga</b> (milhares de usuários)</dd></div>
+                  <div><dt>TestLink</dt><dd><b>gestão de testes</b>, open source, escrito em <b>PHP</b>: planos, casos ligados a requisitos, relatórios; integra com o Mantis</dd></div>
+                  <div><dt>Selenium</dt><dd>automação de testes <b>web</b>, open source, multiplataforma; exige <b>muito conhecimento de programação</b></dd></div>
+                  <div><dt>IBM Rational Functional Tester</dt><dd><b>pago</b>; funcional e regressão; recurso de <b>storyboard</b> (ações em capturas de tela)</dd></div>
+                  <div><dt>TestComplete</dt><dd><b>pago</b>; web, mobile e desktop; testes por palavras-chave e por dados</dd></div>
+                  <div><dt>JMeter · LoadRunner</dt><dd><b>desempenho</b> e carga (JMeter: Java, criado para web)</dd></div>
+                  <div><dt>SoapUI</dt><dd>testes de <b>web services</b></dd></div>
+                  <div><dt>Bugzilla · MantisBT · Jira</dt><dd><b>bug tracking</b> (registro de defeitos)</dd></div>
+                  <div><dt>Sikuli · Robotium</dt><dd>qualquer interface gráfica (desktop) · apps <b>móveis</b></dd></div>
+                  <div><dt>Cypress · Playwright</dt><dd>testes <b>end-to-end</b> rápidos, integrados ao JavaScript (ganhando espaço)</dd></div>
+                </dl>
+              </div>
+              <div>
+                <h4 class="h4">JUnit no ponto</h4>
+                <p class="code-cap">Exemplo</p>
+                <pre class="code"><code><span class="c">// roda antes de CADA teste</span>
+@Before
+public void prepara() {
+  calc = new Aritmetica();
+}
+
+@Test
+public void soma() {
+  <span class="c">// (esperado, obtido)</span>
+  assertEquals(5, calc.soma(2, 3));
+}</code></pre>
+                <ul class="ck" style="margin-top:10px">
+                  <li><code>assertEquals(esperado, obtido)</code> compara e <b>falha se forem diferentes</b>.</li>
+                  <li><code>@Before</code> e <code>@After</code> rodam antes e depois de cada teste: cenário sempre zerado (no JUnit 5: <code>@BeforeEach</code>/<code>@AfterEach</code>).</li>
+                  <li>Classes principais: <b>TestCase, TestSuite e BaseTestRunner</b> (são 7 no total).</li>
+                  <li>Também faz <b>testes parametrizados</b> (o mesmo teste com vários valores), valida exceções e roda em servidores de integração contínua (CI/CD).</li>
+                  <li>Eclipse: Run As → JUnit Test. Faixa <b>verde = passou</b>, <b>vermelha = falhou</b>. Na UA08 o “semáforo” tem 3 cores: <b>verde</b> (passou), <b>azul</b> (falha de validação) e <b>vermelho</b> (erro de exceção).</li>
+                </ul>
+              </div>
+              <div class="cmp">
+                <div class="cmp-col">
+                  <p class="cmp-h">Selenium IDE</p>
+                  <ul class="ck">
+                    <li>Plugin do <b>Firefox</b></li>
+                    <li><b>Record-and-playback</b>: grava, salva e reproduz as ações</li>
+                    <li>Fácil e rápido, sem programar</li>
+                    <li>Contra: inflexível; <b>quebra quando a interface muda</b>; pouco reuso</li>
+                  </ul>
+                </div>
+                <div class="cmp-col">
+                  <p class="cmp-h">Selenium WebDriver</p>
+                  <ul class="ck">
+                    <li><b>API</b> orientada a objetos: Java, C#, Ruby, Python, JavaScript</li>
+                    <li>Vários navegadores (via driver de cada um) e mobile</li>
+                    <li>Acha elementos por <b>ID, CSS ou XPath</b>; verifica com JUnit, NUnit, TestNG</li>
+                    <li>Contra: exige programação e configuração</li>
+                  </ul>
+                </div>
+              </div>
+              <div>
+                <h4 class="h4">Robot Framework</h4>
+                <ul class="ck">
+                  <li>Open source, para testes de <b>aceitação</b> e <b>ATDD</b>; sintaxe <b>tabular</b>; orientado a <b>palavras-chave</b>; feito em <b>Python</b>.</li>
+                  <li>Seções: Settings, Variables, <b>Test Cases (a única obrigatória)</b> e Keywords.</li>
+                  <li>Variável: <code>${variavel}</code>; argumentos separados por <b>2 ou mais espaços</b>; arquivo <code>.robot</code> ou <code>.txt</code>.</li>
+                </ul>
+              </div>
+              <div class="cmp">
+                <div class="cmp-col">
+                  <p class="cmp-h">Vale automatizar</p>
+                  <ul class="ck yes">
+                    <li><b>Regressão</b> (uma das melhores)</li>
+                    <li><b>Carga e desempenho</b> (pré-requisito)</li>
+                    <li>Tarefas repetitivas e cálculos</li>
+                    <li><b>Smoke test</b>: funções principais, para ver se a versão pode seguir sendo testada</li>
+                    <li>Unitários e funções críticas</li>
+                  </ul>
+                </div>
+                <div class="cmp-col">
+                  <p class="cmp-h">Não vale automatizar</p>
+                  <ul class="ck no">
+                    <li>Funcionalidade <b>nova</b> (ainda vai mudar)</li>
+                    <li>Funcionalidade pouco usada</li>
+                    <li>O que exige <b>inspeção visual</b> (usabilidade)</li>
+                    <li>Protótipos e testes exploratórios</li>
+                  </ul>
+                </div>
+              </div>
+              <ul class="ck">
+                <li>Ferramentas trazem: repetição exaustiva sem cansar, <b>logs</b> e documentação, reprodução fiel, mais cobertura. Não substituem o testador nem garantem zero defeito.</li>
+                <li>Teste <b>manual</b> compensa em cenários <b>pequenos</b>; o <b>automatizado</b> roda a bateria a qualquer momento e no build, mas custa caro e precisa de desenvolvedor.</li>
+                <li><b>Testabilidade</b> alta = o programa <b>expõe</b> as falhas nos testes; baixa = esconde.</li>
+              </ul>
+            </div>
+            <aside class="blk-side" aria-label="Teste-se do bloco H">
+              <p class="st">Teste-se</p>
+              <p class="side-hint">Responda de cabeça antes de abrir.</p>
+              <details class="flash"><summary><span>Ferramenta open source em PHP para gestão de testes?</span></summary><p><b>TestLink</b>.</p></details>
+              <details class="flash"><summary><span>O que é record-and-playback?</span></summary><p>Gravar as ações do testador e <b>reproduzi-las</b> depois (Selenium IDE).</p></details>
+              <details class="flash"><summary><span>Seção obrigatória no Robot Framework?</span></summary><p><b>Test Cases</b>.</p></details>
+              <details class="flash"><summary><span>Como se declara uma variável no Robot?</span></summary><p><code>${variavel}</code>.</p></details>
+              <details class="flash"><summary><span>Ferramenta de teste unitário para C#?</span></summary><p><b>NUnit</b>.</p></details>
+              <details class="flash"><summary><span>Um teste que não deve ser automatizado?</span></summary><p>O que exige <b>inspeção visual</b> (ou funcionalidade nova, protótipo).</p></details>
+              <button type="button" class="rev-btn" aria-pressed="false"><span>Revisei este bloco</span></button>
+            </aside>
+          </div>
+        </section>
+
+        <section class="blk" id="ts-I" data-b="I" data-w="3" data-short="Ciclo de vida do bug e problemas" tabindex="-1" aria-labelledby="ts-I-t">
+          <header class="blk-head">
+            <span class="blk-tag">Bloco I</span>
+            <span class="stars" role="img" aria-label="Peso 3 de 5">★★★<span class="off">★★</span></span>
+            <span class="blk-uas">UAs 10 · 09</span>
+          </header>
+          <h3 class="blk-title" id="ts-I-t">Ciclo de vida do bug, bug tracking e gerenciamento de problemas</h3>
+          <p class="why">Por que pesa: os estados do bug (deferred, reopen…) e a solução de contorno caem com cenário.</p>
+          <div class="blk-body">
+            <div class="blk-main">
+              <div>
+                <h4 class="h4">Ciclo de vida do defeito</h4>
+                <ol class="steps">
+                  <li><b>New</b>chegou a notificação; vale a pena? (pode ser só desinformação do usuário)</li>
+                  <li><b>Open</b>relatório de abertura: máquina, SO, instalação</li>
+                  <li><b>Assign</b>vai para um testador não envolvido</li>
+                  <li class="key"><b>Rejected · Deferred · Test</b>rejeitado (não existe ou não se reproduz) · <b>adiado para a próxima versão</b> · testado e consertado</li>
+                  <li><b>Verified</b>a falha não existe mais</li>
+                  <li><b>Close</b>relatório de fechamento</li>
+                </ol>
+                <p class="trap" style="margin-top:10px"><b>Reopen</b>O conserto gerou uma <b>nova falha</b>: ela volta para <b>Assign</b>.</p>
+                <p class="note">Registro de defeito: produto, componente, versão, <b>severidade</b>, hardware, SO, nome, descrição e anexos. Ferramentas: Bugzilla, MantisBT, Jira. Para Sommerville, o gerenciamento de testes faz parte do <b>gerenciamento de configuração</b>.</p>
+              </div>
+              <div>
+                <h4 class="h4">Gerenciamento de problemas (UA09)</h4>
+                <dl class="kv">
+                  <div><dt>Problema</dt><dd>causa de um ou mais incidentes</dd></div>
+                  <div><dt>Solução de contorno</dt><dd><b>workaround</b>: <b>provisória</b>, restabelece o serviço sem resolver a causa (reiniciar o switch toda vez)</dd></div>
+                  <div><dt>Erro conhecido</dt><dd>causa <b>diagnosticada</b> e solução <b>definitiva</b> (trocar o switch)</dd></div>
+                </dl>
+                <ol class="steps" style="margin-top:10px">
+                  <li><b>Identificar</b>id único</li>
+                  <li><b>Classificar</b>alto, médio, baixo</li>
+                  <li><b>Alocar recursos</b>resumo</li>
+                  <li><b>Pesquisar e diagnosticar</b>acha a causa</li>
+                  <li class="key"><b>Validar solução</b>não resolveu? <b>volta para a 4</b></li>
+                  <li><b>Determinar erro</b></li>
+                  <li><b>Cadastrar erro</b>para a reincidência</li>
+                  <li><b>Recomendações</b>e melhorias</li>
+                </ol>
+                <p class="note">Vantagens: <b>mais qualidade</b> (a principal), menos incidentes, soluções permanentes, <b>proatividade</b> (agir antes do problema) no lugar de reatividade.</p>
+              </div>
+            </div>
+            <aside class="blk-side" aria-label="Teste-se do bloco I">
+              <p class="st">Teste-se</p>
+              <p class="side-hint">Responda de cabeça antes de abrir.</p>
+              <details class="flash"><summary><span>Falha reconhecida que fica para a próxima versão?</span></summary><p><b>Deferred</b> (adiado).</p></details>
+              <details class="flash"><summary><span>O conserto gerou uma nova falha. Estado?</span></summary><p><b>Reopen</b>, que volta para Assign.</p></details>
+              <details class="flash"><summary><span>Solução provisória, que não resolve a causa?</span></summary><p><b>Solução de contorno</b> (workaround).</p></details>
+              <details class="flash"><summary><span>Causa diagnosticada e solução definitiva?</span></summary><p><b>Erro conhecido</b>.</p></details>
+              <details class="flash"><summary><span>A solução não foi validada. O que acontece?</span></summary><p>Volta para <b>pesquisar e diagnosticar</b>.</p></details>
+              <button type="button" class="rev-btn" aria-pressed="false"><span>Revisei este bloco</span></button>
+            </aside>
+          </div>
+        </section>
+
+        <section class="blk" id="ts-J" data-b="J" data-w="3" data-short="Teste exploratório" tabindex="-1" aria-labelledby="ts-J-t">
+          <header class="blk-head">
+            <span class="blk-tag">Bloco J</span>
+            <span class="stars" role="img" aria-label="Peso 3 de 5">★★★<span class="off">★★</span></span>
+            <span class="blk-uas">UA 14</span>
+          </header>
+          <h3 class="blk-title" id="ts-J-t">Teste exploratório: técnicas e estratégias</h3>
+          <p class="why">Por que pesa: cada exercício descreve uma situação e pede a técnica certa. São só 4 técnicas e 2 estratégias.</p>
+          <div class="blk-body">
+            <div class="blk-main">
+              <ul class="ck">
+                <li>Sem roteiro rígido: o testador <b>aprende, projeta e executa ao mesmo tempo</b>, usando experiência e criatividade.</li>
+                <li>Perfil: <b>curioso, criativo, crítico, organizado e autogerenciável</b>.</li>
+                <li>Quando usar: <b>pouco tempo</b>, requisitos incompletos ou inexistentes, sistemas ágeis, conhecer o sistema antes de escrever casos, reproduzir defeitos. Não substitui os testes convencionais.</li>
+              </ul>
+              <div>
+                <h4 class="h4">As 4 técnicas</h4>
+                <div class="cards" style="--min:190px">
+                  <div class="card"><b>Heurística</b>do testador <b>experiente</b>: compara com funções parecidas, testa <b>todas as plataformas</b> e os <b>limites</b> (campo acima do tamanho, upload proibido)</div>
+                  <div class="card"><b>Test oracle</b>compara com uma <b>referência</b> do certo: a <b>versão antiga</b>, a impressão × a tela (consistência)</div>
+                  <div class="card"><b>Phoenix checklist</b><b>lista de perguntas</b> genéricas: “qual é o problema?”, “quem é o mais indicado para resolver?”</div>
+                  <div class="card"><b>Os porquês</b>“por quê?” em sequência até achar a <b>causa</b></div>
+                </div>
+              </div>
+              <div class="cmp">
+                <div class="cmp-col">
+                  <p class="cmp-h">Free style (ad hoc)</p>
+                  <ul class="ck">
+                    <li>Sem tempo nem objeto definidos; informal</li>
+                    <li>Para testadores <b>experientes</b>; acha problemas “por acaso”</li>
+                    <li>Liberdade total, documentando o mínimo</li>
+                  </ul>
+                </div>
+                <div class="cmp-col">
+                  <p class="cmp-h">Session based (estruturada)</p>
+                  <ul class="ck">
+                    <li>Sessões de <b>45 a 90 min</b> (ideal 60), <b>sem interrupções</b></li>
+                    <li><b>Missão</b> = <b>o que</b> testar, nunca <b>como</b></li>
+                    <li><b>Charter</b> = tabela da sessão: funcionalidade, o que testar, critérios de sucesso e falha, defeitos, sugestões, testador, duração</li>
+                  </ul>
+                </div>
+              </div>
+            </div>
+            <aside class="blk-side" aria-label="Teste-se do bloco J">
+              <p class="st">Teste-se</p>
+              <p class="side-hint">Responda de cabeça antes de abrir.</p>
+              <details class="flash"><summary><span>O módulo novo deve fazer exatamente o que o antigo fazia. Técnica?</span></summary><p><b>Test oracle</b>.</p></details>
+              <details class="flash"><summary><span>Lista de perguntas, incluindo quem deve resolver?</span></summary><p><b>Phoenix checklist</b>.</p></details>
+              <details class="flash"><summary><span>Testar em todos os ambientes e nos limites dos campos?</span></summary><p><b>Heurística</b>.</p></details>
+              <details class="flash"><summary><span>Liberdade total, só documentando o mínimo?</span></summary><p><b>Free style</b> (ad hoc).</p></details>
+              <details class="flash"><summary><span>O que a missão de uma sessão descreve?</span></summary><p><b>O que</b> testar, nunca como.</p></details>
+              <button type="button" class="rev-btn" aria-pressed="false"><span>Revisei este bloco</span></button>
+            </aside>
+          </div>
+        </section>
+
+        <section class="blk final" id="ts-final" tabindex="-1" aria-labelledby="ts-final-t">
+          <header class="blk-head"><span class="blk-tag">Revisão final</span><span class="blk-uas">5 minutos antes da prova</span></header>
+          <h3 class="blk-title" id="ts-final-t">Se a questão fala em… a resposta é…</h3>
+          <div class="drill-top">
+            <p>No modo treino as respostas ficam escondidas: toque em cada item para conferir.</p>
+            <button type="button" class="drill-toggle" aria-pressed="false" aria-controls="ts-drill">Modo treino</button>
+          </div>
+          <ol class="drill" id="ts-drill">
+            <li><details open><summary><span>Ação humana · no código · na execução</span></summary><p>Erro → defeito → falha</p></details></li>
+            <li><details open><summary><span>“Do jeito certo?” · especificação · estático</span></summary><p>Verificação</p></details></li>
+            <li><details open><summary><span>“Produto certo?” · necessidade do usuário · dinâmico</span></summary><p>Validação</p></details></li>
+            <li><details open><summary><span>Código, laços, decisões, caminhos</span></summary><p>Caixa-branca (estrutural)</p></details></li>
+            <li><details open><summary><span>Requisitos, entradas e saídas, sem ver o código</span></summary><p>Caixa-preta (funcional)</p></details></li>
+            <li><details open><summary><span>SQL, banco de dados, web services</span></summary><p>Caixa-cinza</p></details></li>
+            <li><details open><summary><span>Menor parte, isolada, feita pelo programador</span></summary><p>Teste de unidade</p></details></li>
+            <li><details open><summary><span>Transmissão de dados entre as partes</span></summary><p>Teste de integração</p></details></li>
+            <li><details open><summary><span>Ponta a ponta, funcionais e não funcionais</span></summary><p>Teste de sistema</p></details></li>
+            <li><details open><summary><span>Cliente decide se aceita; não busca defeitos</span></summary><p>Teste de aceitação</p></details></li>
+            <li><details open><summary><span>Repetir tudo depois de uma mudança</span></summary><p>Regressão (motivo nº 1: nova funcionalidade)</p></details></li>
+            <li><details open><summary><span>Ruptura · uso normal · muito tempo ligado</span></summary><p>Estresse · carga · estabilidade</p></details></li>
+            <li><details open><summary><span>Hardware planejado · vários ambientes</span></summary><p>Configuração · instalação</p></details></li>
+            <li><details open><summary><span>Faixa de 1 a 12, valor limite</span></summary><p>0, 1, 12 e 13</p></details></li>
+            <li><details open><summary><span>Classes para um intervalo · para booleano</span></summary><p>1 válida + 2 inválidas · 1 válida + 1 inválida</p></details></li>
+            <li><details open><summary><span>Coluna da tabela de decisão · “—”</span></summary><p>1 caso de teste · don't care</p></details></li>
+            <li><details open><summary><span>A ação depende do estado atual</span></summary><p>Transição de estados</p></details></li>
+            <li><details open><summary><span>Complexidade ciclomática</span></summary><p>E − N + 2 = P + 1 = regiões</p></details></li>
+            <li><details open><summary><span>Laços aninhados</span></summary><p>Começa pelo mais interno (Beizer)</p></details></li>
+            <li><details open><summary><span>Variável dentro de um if</span></summary><p>Uso predicativo</p></details></li>
+            <li><details open><summary><span>IEEE 829: problema para avaliar depois · equipes diferentes</span></summary><p>Relatório de incidentes · relatório de encaminhamento de itens</p></details></li>
+            <li><details open><summary><span>PMBOK: conforme o planejado · formaliza a aceitação</span></summary><p>Monitoramento e controle · encerramento</p></details></li>
+            <li><details open><summary><span>Elaborar os casos de teste (estágios)</span></summary><p>Especificação</p></details></li>
+            <li><details open><summary><span>Bug: próxima versão · conserto criou nova falha</span></summary><p>Deferred · reopen</p></details></li>
+            <li><details open><summary><span>Provisória · definitiva</span></summary><p>Solução de contorno · erro conhecido</p></details></li>
+            <li><details open><summary><span>Gestão de testes em PHP · grava e reproduz · obrigatória no Robot</span></summary><p>TestLink · Selenium IDE · Test Cases</p></details></li>
+            <li><details open><summary><span>Versão antiga como referência · lista de perguntas</span></summary><p>Test oracle · phoenix checklist</p></details></li>
+            <li><details open><summary><span>Red → green → refactor</span></summary><p>TDD: o teste vem antes do código</p></details></li>
+            <li><details open><summary><span>Alfa · beta</span></summary><p>Usuários internos · grupo limitado de usuários externos</p></details></li>
+            <li><details open><summary><span>Os 6 atributos da ISO 9126</span></summary><p>Funcionalidade, confiabilidade, usabilidade, eficiência, manutenibilidade, portabilidade</p></details></li>
+          </ol>
+        </section>
+      </div>
+
+      <div class="rs-end">
+        <p>Revisou? Agora confira no simulado: as aulas marcadas “cai muito” aparecem em toda rodada.</p>
+        <button type="button" class="redo rs-go-sim">Fazer o simulado de Teste de Software</button>
+      </div>
+    </article>
+
+    <article class="rs" id="rs-pdm" data-k="pdm" hidden aria-labelledby="rs-pdm-title">
+      <header class="rs-head">
+        <div>
+          <p class="eyebrow">Resumo · Programação para Dispositivos Móveis</p>
+          <h2 class="rs-title" id="rs-pdm-title">O que mais cai, em 10 blocos</h2>
+          <p class="rs-lead">Montado a partir das 16 UAs (conteúdo e exercícios) e das 130 questões do simulado. Os 4 blocos <b>★★★★★</b> (Activity, navegação, REST e SQLite) são as aulas marcadas como <b>cai muito</b>, que aparecem em toda rodada: comece por eles.</p>
+        </div>
+        <div class="rs-prog">
+          <div class="rs-prog-top"><span class="rs-count"></span><span>marque cada bloco ao terminar</span></div>
+          <div class="rs-bar" aria-hidden="true"><i></i></div>
+        </div>
+        <div class="rs-cols">
+          <section aria-labelledby="pdm-map-t">
+            <p class="st" id="pdm-map-t">Mapa do que mais cai · toque para ir ao bloco</p>
+            <ol class="wmap"></ol>
+          </section>
+          <section aria-labelledby="pdm-how-t">
+            <p class="st" id="pdm-how-t">Como as questões aparecem</p>
+            <ol class="how">
+              <li><span><b>Código → qual está certo.</b> Intent, putExtra, Bundle, setContentView, SQLiteOpenHelper, let e for…of. Leia devagar: <code>.class</code> × <code>.java</code>, <code>putExtra</code> × <code>putExtras</code>.</span></li>
+              <li><span><b>Ordem e nome de métodos.</b> Ciclo de vida (onCreate → … → onDestroy) e menus (onCreateOptionsMenu, onPrepareOptionsMenu, onOptionsItemSelected).</span></li>
+              <li><span><b>Conceito → nome.</b> Stateless, code-on-demand, magnetômetro, Platform Continuity, DevApp.</span></li>
+              <li><span><b>Comparações.</b> Explícito × implícito, Linear × Relative, nativo × híbrido, REST × SOAP, Google Play × App Store.</span></li>
+              <li><span><b>Afirmativas I–III, V/F e asserção-razão.</b> Julgue cada frase sozinha antes de olhar as alternativas.</span></li>
+            </ol>
+            <p class="tip"><b>Como estudar aqui</b>Leia o bloco, responda o <b>Teste-se</b> sem abrir a resposta e marque como revisado. No fim, faça a <b>Revisão de 5 minutos</b> no modo treino e vá para o simulado.</p>
+          </section>
+        </div>
+      </header>
+
+      <nav class="rs-nav" aria-label="Blocos do resumo de Dispositivos Móveis">
+        <div class="rs-nav-top">
+          <span class="sheet-label">Blocos</span>
+          <span class="stat rs-count2"></span>
+          <button type="button" class="status-btn" data-go="pdm-final">Revisão de 5 min</button>
+        </div>
+        <div class="rs-dots"></div>
+      </nav>
+
+      <div class="blks">
+
+        <section class="blk" id="pdm-A" data-b="A" data-w="5" data-short="Activity e ciclo de vida" tabindex="-1" aria-labelledby="pdm-A-t">
+          <header class="blk-head">
+            <span class="blk-tag">Bloco A</span>
+            <span class="stars" role="img" aria-label="Peso 5 de 5">★★★★★</span>
+            <span class="hot">cai muito</span>
+            <span class="blk-uas">UAs 05 · 08 · 09</span>
+          </header>
+          <h3 class="blk-title" id="pdm-A-t">Activity: a tela do app e o seu ciclo de vida</h3>
+          <p class="why">Por que pesa: a UA05 é a aula com mais questões no simulado (12) e o ciclo de vida volta na navegação e nos menus.</p>
+          <div class="blk-body">
+            <div class="blk-main">
+              <ul class="ck">
+                <li><b>Activity</b> = componente que fornece uma <b>interface (tela)</b> com a qual o usuário interage: informar login e senha, discar, enviar mensagem. Pode ocupar a tela toda ou <b>flutuar</b> sobre outras.</li>
+                <li>Para criar: uma classe que estende <code>Activity</code> ou <code>AppCompatActivity</code>.</li>
+              </ul>
+              <div>
+                <h4 class="h4">Os 3 tempos de vida, um dentro do outro</h4>
+                <div class="life">
+                  <div class="lf lf1">
+                    <div class="lf-row"><span class="lf-name">Tempo de vida total</span><span class="lf-m">entra: onCreate()</span></div>
+                    <div class="lf lf2">
+                      <div class="lf-row"><span class="lf-name">Visível</span><span class="lf-m">entra: onStart()</span></div>
+                      <div class="lf lf3">
+                        <div class="lf-row"><span class="lf-name">Primeiro plano (com foco)</span><span class="lf-m">entra: onResume()</span></div>
+                        <div class="lf-core">Activity rodando · estado Resumed</div>
+                        <div class="lf-row"><span class="lf-name">perde o foco</span><span class="lf-m">sai: onPause()</span></div>
+                      </div>
+                      <div class="lf-row"><span class="lf-name">fica invisível</span><span class="lf-m">sai: onStop()</span></div>
+                    </div>
+                    <div class="lf-row"><span class="lf-name">é destruída</span><span class="lf-m">sai: onDestroy()</span></div>
+                  </div>
+                </div>
+                <dl class="kv" style="margin-top:12px">
+                  <div><dt>Ordem completa</dt><dd><code>onCreate → onStart → onResume → onPause → onStop → onDestroy</code></dd></div>
+                  <div><dt>Parou e voltou</dt><dd><code>onStop → onRestart → onStart → onResume</code></dd></div>
+                  <div><dt>Perdeu o foco e voltou</dt><dd><code>onPause → onResume</code> (ex.: uma caixa de diálogo)</dd></div>
+                </dl>
+              </div>
+              <div>
+                <h4 class="h4">Cada método, quando acontece</h4>
+                <dl class="kv">
+                  <div><dt>onCreate()</dt><dd>o <b>1º</b> e o <b>único obrigatório</b>; inicializa e chama <code>setContentView()</code>. Recebe um Bundle com o estado anterior.</dd></div>
+                  <div><dt>onStart()</dt><dd>logo antes de ficar <b>visível</b></dd></div>
+                  <div><dt>onResume()</dt><dd>logo antes de <b>interagir</b>; a activity está no topo da pilha</dd></div>
+                  <div><dt>onPause()</dt><dd>1º sinal de saída: <b>salve os dados aqui</b> (rápido). Depois dele o sistema já pode matar o processo.</dd></div>
+                  <div><dt>onStop()</dt><dd>não está mais visível</dd></div>
+                  <div><dt>onRestart()</dt><dd>vai voltar depois de parada (sempre seguido de onStart)</dd></div>
+                  <div><dt>onDestroy()</dt><dd>a <b>última</b> chamada: <code>finish()</code> ou o sistema liberando memória (<code>isFinishing()</code> diferencia)</dd></div>
+                </dl>
+              </div>
+              <div>
+                <h4 class="h4">Os 3 estados</h4>
+                <div class="cards" style="--min:150px">
+                  <div class="card key"><b>Resumed</b>primeiro plano, <b>com foco</b> (“em execução”)</div>
+                  <div class="card"><b>Paused</b><b>visível</b>, mas outra activity está por cima com o foco (não cobre a tela toda)</div>
+                  <div class="card"><b>Stopped</b><b>invisível</b>, mas ainda na memória</div>
+                </div>
+                <p class="note">Paused ou Stopped podem ser destruídas (por <code>finish()</code> ou falta de memória) e são recriadas quando o usuário volta.</p>
+              </div>
+              <div class="cmp">
+                <div class="cmp-col">
+                  <p class="cmp-h">Pilha de retorno (back stack)</p>
+                  <div class="stackv" role="img" aria-label="Pilha: Activity 3 no topo, Activity 2, Activity 1 na base">
+                    <span class="top">Activity 3 · topo · Voltar destrói esta</span>
+                    <span>Activity 2</span>
+                    <span>Activity 1</span>
+                  </div>
+                  <p class="cmp-q"><b>LIFO</b>: o último a entrar é o primeiro a sair. A nova vai para o topo; Voltar destrói a do topo e retoma a anterior.</p>
+                </div>
+                <div class="cmp-col">
+                  <p class="cmp-h">Tela inicial (manifesto)</p>
+                  <pre class="code"><code>&lt;intent-filter&gt;
+  &lt;action android:name=
+    "android.intent.action.MAIN" /&gt;
+  &lt;category android:name=
+    "android.intent.category.LAUNCHER" /&gt;
+&lt;/intent-filter&gt;</code></pre>
+                  <p class="cmp-q"><b>MAIN</b> = ponto de entrada · <b>LAUNCHER</b> = aparece no inicializador.</p>
+                </div>
+              </div>
+              <div>
+                <p class="code-cap">A activity mínima</p>
+                <pre class="code"><code>public class MainActivity
+    extends AppCompatActivity {
+  @Override
+  protected void onCreate(Bundle b) {
+    <span class="c">// obrigatório: rotina da classe pai</span>
+    super.onCreate(b);
+    setContentView(
+        R.layout.activity_main);
+  }
+}</code></pre>
+                <dl class="kv" style="margin-top:10px">
+                  <div><dt>setContentView()</dt><dd>define o <b>layout</b> exibido</dd></div>
+                  <div><dt>findViewById()</dt><dd>acha um componente do layout: <code>findViewById(R.id.message)</code></dd></div>
+                  <div><dt>finish()</dt><dd><b>fecha e destrói</b> a activity atual</dd></div>
+                  <div><dt>SharedPreferences</dt><dd>guardar a última escolha do usuário, salvando no <code>onPause()</code></dd></div>
+                </dl>
+              </div>
+              <p class="trap"><b>Pegadinhas</b>Salvar dados é no <b>onPause</b> (onStop e onDestroy podem nem ser chamados). Visível = onStart–onStop; primeiro plano = onResume–onPause. <code>finish()</code> destrói; <code>isFinishing()</code> só pergunta. A pilha é LIFO, não FIFO.</p>
+            </div>
+            <aside class="blk-side" aria-label="Teste-se do bloco A">
+              <p class="st">Teste-se</p>
+              <p class="side-hint">Responda de cabeça antes de abrir.</p>
+              <details class="flash"><summary><span>Primeiro método chamado no ciclo de vida?</span></summary><p><b>onCreate()</b>, o único obrigatório.</p></details>
+              <details class="flash"><summary><span>Onde normalmente se salvam os dados antes de sair?</span></summary><p>No <b>onPause()</b>.</p></details>
+              <details class="flash"><summary><span>Visível, mas com outra activity por cima com o foco. Estado?</span></summary><p><b>Paused</b>.</p></details>
+              <details class="flash"><summary><span>Tempo de vida visível fica entre…</span></summary><p><b>onStart()</b> e <b>onStop()</b>.</p></details>
+              <details class="flash"><summary><span>Depois de onStop, ao voltar, o que vem antes de onStart?</span></summary><p><b>onRestart()</b>.</p></details>
+              <details class="flash"><summary><span>Método que fecha e destrói a activity?</span></summary><p><b>finish()</b>.</p></details>
+              <button type="button" class="rev-btn" aria-pressed="false"><span>Revisei este bloco</span></button>
+            </aside>
+          </div>
+        </section>
+
+        <section class="blk" id="pdm-B" data-b="B" data-w="5" data-short="Navegação: Intent, Bundle, putExtra" tabindex="-1" aria-labelledby="pdm-B-t">
+          <header class="blk-head">
+            <span class="blk-tag">Bloco B</span>
+            <span class="stars" role="img" aria-label="Peso 5 de 5">★★★★★</span>
+            <span class="hot">cai muito</span>
+            <span class="blk-uas">UAs 09 · 05 · 08</span>
+          </header>
+          <h3 class="blk-title" id="pdm-B-t">Navegação entre telas: Intent explícito × implícito, Bundle e putExtra</h3>
+          <p class="why">Por que pesa: a UA09 cai muito e quase sempre com código. Saber ler a linha certa garante a questão.</p>
+          <div class="blk-body">
+            <div class="blk-main">
+              <p class="note" style="margin:0"><b>Intent</b> = objeto de <b>mensagem</b> que pede uma ação a outro componente: abrir tela, iniciar <b>serviço</b>, transmitir dados. <code>startActivity(intent)</code> abre a nova tela (ela vai para o topo da pilha).</p>
+              <div class="cmp">
+                <div class="cmp-col">
+                  <p class="cmp-h">Explícito</p>
+                  <ul class="ck">
+                    <li>Diz a <b>classe pelo nome</b></li>
+                    <li>Para telas e serviços do <b>próprio app</b></li>
+                    <li><code>new Intent(MainActivity.this, TelaB.class)</code>: 1º = <b>contexto atual</b> (a classe ativa), 2º = o <b>.class</b> da nova tela</li>
+                    <li>Use sempre para <b>iniciar serviços</b> (segurança)</li>
+                  </ul>
+                </div>
+                <div class="cmp-col">
+                  <p class="cmp-h">Implícito</p>
+                  <ul class="ck">
+                    <li><b>Não</b> nomeia a classe: declara uma <b>ação geral</b></li>
+                    <li><b>Outro app</b> pode atender: mostrar um local no mapa, enviar SMS, ligar</li>
+                    <li><code>new Intent("br.com.exemplo.action.NOVATELA")</code></li>
+                    <li>Serve para dentro e fora do app, mas não saber quem responde <b>reduz a segurança</b>; sem a configuração certa, pode dar erro ou comportamento inesperado</li>
+                  </ul>
+                </div>
+              </div>
+              <div class="cmp">
+                <div class="cmp-col">
+                  <p class="cmp-h">Tela A envia</p>
+                  <pre class="code"><code><span class="c">// com Bundle</span>
+Bundle p = new Bundle();
+p.putString("nome", nome);
+Intent i = new Intent(this,
+    TelaB.class);
+i.putExtras(p);
+startActivity(i);
+
+<span class="c">// sem Bundle</span>
+i.putExtra("email", email);</code></pre>
+                </div>
+                <div class="cmp-col">
+                  <p class="cmp-h">Tela B recebe</p>
+                  <pre class="code"><code><span class="c">// com Bundle</span>
+Bundle b = getIntent()
+    .getExtras();
+String nome =
+    b.getString("nome");
+
+<span class="c">// sem Bundle</span>
+String email = getIntent()
+    .getStringExtra("email");</code></pre>
+                </div>
+              </div>
+              <dl class="kv">
+                <div><dt>Bundle</dt><dd>mapa <b>chave (String) / valor</b> (primitivos ou objetos empacotáveis). <b>Não é obrigatório</b>: a Intent tem <code>putExtra</code> e <code>getStringExtra</code>, <code>getIntExtra</code>, <code>getDoubleExtra</code>.</dd></div>
+                <div><dt>getIntent()</dt><dd>devolve a Intent que abriu a tela; <code>getExtras()</code> devolve o Bundle</dd></div>
+                <div><dt>Receber um resultado</dt><dd><code>startActivityForResult(i, CODIGO)</code> → a resposta chega em <code>onActivityResult()</code>: confira o <b>requestCode</b> e se o resultado é <b>RESULT_OK</b> (ex.: escolher um contato)</dd></div>
+                <div><dt>Nova activity</dt><dd>New → Activity → Empty Activity (gerar o layout: sim; Launcher: não). Pode ser Java ou <b>Kotlin</b> (do Google, compatível com Java).</dd></div>
+              </dl>
+              <div>
+                <h4 class="h4">Leia a linha certa</h4>
+                <ul class="ck yes">
+                  <li><code>new Intent(contextoAtual.this, NovaTela.class)</code> + <code>i.putExtra("info", "Informação")</code></li>
+                  <li>Explícito: <code>new Intent(parâmetro1, parâmetro2)</code> = contexto + classe</li>
+                </ul>
+                <ul class="ck no" style="margin-top:6px">
+                  <li><code>new Intent(NovaTela.java)</code>: falta o contexto e é <code>.class</code></li>
+                  <li><code>i.putExtras("Informação")</code> ou <code>i.putExtra(bDados)</code>: <code>putExtras</code> recebe um Bundle; chave e valor vão no <code>putExtra</code></li>
+                  <li>“O Bundle é obrigatório” ou “o parâmetro 1 é opcional”</li>
+                </ul>
+              </div>
+            </div>
+            <aside class="blk-side" aria-label="Teste-se do bloco B">
+              <p class="st">Teste-se</p>
+              <p class="side-hint">Responda de cabeça antes de abrir.</p>
+              <details class="flash"><summary><span>Como recuperar o Bundle na tela que foi aberta?</span></summary><p><code>getIntent().getExtras()</code>.</p></details>
+              <details class="flash"><summary><span>Diferença entre explícito e implícito?</span></summary><p>O <b>explícito</b> diz a classe; o <b>implícito</b> declara uma ação que outro app pode atender.</p></details>
+              <details class="flash"><summary><span>Por que usar explícito para iniciar um serviço?</span></summary><p>Com implícito não dá para saber <b>qual serviço responde</b>: brecha de segurança.</p></details>
+              <details class="flash"><summary><span>Abrir uma tela e receber um resultado de volta?</span></summary><p><code>startActivityForResult</code> e a resposta em <code>onActivityResult</code>.</p></details>
+              <details class="flash"><summary><span>Em <code>new Intent(MainActivity.this, Tela.class)</code>, o 1º parâmetro é…</span></summary><p>O <b>contexto atual</b> (a classe ativa no momento).</p></details>
+              <details class="flash"><summary><span>É obrigatório usar Bundle para enviar dados?</span></summary><p><b>Não</b>: a Intent tem <code>putExtra</code> e <code>getStringExtra</code>.</p></details>
+              <button type="button" class="rev-btn" aria-pressed="false"><span>Revisei este bloco</span></button>
+            </aside>
+          </div>
+        </section>
+
+        <section class="blk" id="pdm-C" data-b="C" data-w="5" data-short="WebServices RESTful" tabindex="-1" aria-labelledby="pdm-C-t">
+          <header class="blk-head">
+            <span class="blk-tag">Bloco C</span>
+            <span class="stars" role="img" aria-label="Peso 5 de 5">★★★★★</span>
+            <span class="hot">cai muito</span>
+            <span class="blk-uas">UAs 11 · 16</span>
+          </header>
+          <h3 class="blk-title" id="pdm-C-t">WebServices RESTful: verbos HTTP, restrições e REST × SOAP</h3>
+          <p class="why">Por que pesa: a UA11 cai muito e quase tudo é conceito: stateless, code-on-demand, hypermedia, PUT.</p>
+          <div class="blk-body">
+            <div class="blk-main">
+              <ul class="ck">
+                <li><b>REST</b> (Representational State Transfer) = <b>estilo de arquitetura</b> para troca de dados entre sistemas distribuídos usando <b>HTTP</b>. <b>Não</b> é protocolo nem padrão obrigatório: é um guia de boas práticas.</li>
+                <li>O <b>recurso</b> (cliente, produto, venda) é identificado por uma <b>URI</b> (ex.: <code>escola.com.br/api/v1/alunos</code>) e representado em JSON, XML, HTML ou texto.</li>
+              </ul>
+              <div>
+                <h4 class="h4">Os 4 verbos</h4>
+                <div class="cards" style="--min:140px">
+                  <div class="card"><b class="mono">GET</b><b>obter</b> a representação; é seguro e não deve disparar ação</div>
+                  <div class="card"><b class="mono">POST</b><b>criar</b> um recurso a partir do corpo; também processa dados</div>
+                  <div class="card key"><b class="mono">PUT</b><b>atualizar</b> o recurso na URI (cria, se não existir)</div>
+                  <div class="card"><b class="mono">DELETE</b><b>remover</b> (status 204 se não existir)</div>
+                </div>
+              </div>
+              <div>
+                <h4 class="h4">As restrições do REST</h4>
+                <div class="cards" style="--min:190px">
+                  <div class="card"><b>Cliente-servidor</b>separa as responsabilidades; cada lado evolui sozinho</div>
+                  <div class="card key"><b>Stateless</b>cada requisição é independente e leva tudo; o servidor <b>não guarda sessão</b></div>
+                  <div class="card"><b>Cacheable</b>o servidor guarda em cache as respostas repetidas</div>
+                  <div class="card"><b>Interface uniforme</b>recurso com <b>URI</b> · representação (JSON, XML…) · resposta autoexplicativa (código HTTP, Content-Type) · <b>hypermedia</b> (links para navegar pelos recursos)</div>
+                  <div class="card"><b>Sistema em camadas</b>o cliente fala com um <b>intermediário</b> (load balancer), não direto com o servidor</div>
+                  <div class="card opt"><b>Code-on-demand</b>o cliente executa código vindo do servidor <span class="badge">opcional</span></div>
+                </div>
+                <p class="note">Para ser <b>RESTful</b>, a API segue todas, menos code-on-demand. A maturidade de uma API REST se mede pelo <b>Richardson Maturity Model</b>.</p>
+              </div>
+              <div class="vs" role="table" aria-label="REST comparado com SOAP">
+                <div class="vs-row vs-h" role="row"><span role="columnheader">Item</span><span role="columnheader">REST</span><span role="columnheader">SOAP</span></div>
+                <div class="vs-row" role="row"><span role="rowheader">Peso</span><span role="cell">mais <b>leve</b>, menos burocrático</span><span role="cell">mais <b>camadas</b> de complexidade</span></div>
+                <div class="vs-row" role="row"><span role="rowheader">Base</span><span role="cell">usa o <b>HTTP</b> direto: verbos, cabeçalhos, códigos de status, Content-Type</span><span role="cell">protocolo próprio, com regras rígidas</span></div>
+                <div class="vs-row" role="row"><span role="rowheader">Status</span><span role="cell">abordagem arquitetural, a mais usada hoje</span><span role="cell"><b>padrão da indústria</b>, visto como ultrapassado</span></div>
+              </div>
+              <p class="note">Os dois podem ser <b>combinados</b>. <b>API</b> = interface de integração: o cliente usa o serviço sem conhecer a implementação. Em uma <b>arquitetura orientada a serviços (SOA)</b>, vários sistemas em linguagens diferentes que fazem o mesmo cadastro devem consumir <b>um WebService</b> central.</p>
+              <div>
+                <p class="code-cap">No Android (consulta de CEP)</p>
+                <pre class="code"><code>URL url = new URL(
+    "http://viacep.com.br/ws/"
+    + cep + "/json/");
+HttpURLConnection c =
+    (HttpURLConnection)
+    url.openConnection();
+c.setRequestMethod("GET");
+JSONObject obj =
+    new JSONObject(resposta);</code></pre>
+              </div>
+              <p class="trap"><b>Pegadinhas</b>“REST é um protocolo” está errado. “Serviço RESTful usando o protocolo SOAP” não faz sentido. GET nunca deve disparar uma ação (como remover usuário).</p>
+            </div>
+            <aside class="blk-side" aria-label="Teste-se do bloco C">
+              <p class="st">Teste-se</p>
+              <p class="side-hint">Responda de cabeça antes de abrir.</p>
+              <details class="flash"><summary><span>O servidor não guarda a sessão do cliente. Restrição?</span></summary><p><b>Stateless</b>.</p></details>
+              <details class="flash"><summary><span>Qual restrição é opcional?</span></summary><p><b>Code-on-demand</b>.</p></details>
+              <details class="flash"><summary><span>O cliente fala com um load balancer. Restrição?</span></summary><p><b>Sistema em camadas</b>.</p></details>
+              <details class="flash"><summary><span>Verbo que atualiza o recurso na URI?</span></summary><p><b>PUT</b> (POST cria).</p></details>
+              <details class="flash"><summary><span>Resposta traz os links para navegar pelos recursos?</span></summary><p><b>Hypermedia</b> (interface uniforme).</p></details>
+              <details class="flash"><summary><span>Principal vantagem do REST sobre o SOAP?</span></summary><p>É mais <b>leve</b> e menos burocrático: transmite direto via HTTP.</p></details>
+              <button type="button" class="rev-btn" aria-pressed="false"><span>Revisei este bloco</span></button>
+            </aside>
+          </div>
+        </section>
+
+        <section class="blk" id="pdm-D" data-b="D" data-w="5" data-short="Persistência com SQLite" tabindex="-1" aria-labelledby="pdm-D-t">
+          <header class="blk-head">
+            <span class="blk-tag">Bloco D</span>
+            <span class="stars" role="img" aria-label="Peso 5 de 5">★★★★★</span>
+            <span class="hot">cai muito</span>
+            <span class="blk-uas">UAs 12 · 05</span>
+          </header>
+          <h3 class="blk-title" id="pdm-D-t">Persistência com SQLite: SQLiteOpenHelper, CRUD e limitações</h3>
+          <p class="why">Por que pesa: a UA12 cai muito e cobra os nomes das classes e métodos ao pé da letra.</p>
+          <div class="blk-body">
+            <div class="blk-main">
+              <p class="note" style="margin:0"><b>Persistência</b> = guardar os dados na memória <b>secundária</b> (permanente) para usar depois, tirando-os da memória principal (temporária).</p>
+              <div>
+                <h4 class="h4">As 5 formas de guardar dados no Android</h4>
+                <div class="cards" style="--min:170px">
+                  <div class="card"><b>Preferências compartilhadas</b><code>SharedPreferences</code>: dados <b>primitivos</b> privados em pares <b>chave-valor</b></div>
+                  <div class="card"><b>Armazenamento interno</b>dados privados na memória do aparelho</div>
+                  <div class="card"><b>Armazenamento externo</b>dados <b>públicos</b>, compartilhados</div>
+                  <div class="card key"><b>Banco SQLite</b>dados <b>estruturados</b> em banco <b>privado</b></div>
+                  <div class="card"><b>Conexão de rede</b>dados na web, no seu servidor</div>
+                </div>
+              </div>
+              <div>
+                <h4 class="h4">Por que o SQLite</h4>
+                <ul class="ck">
+                  <li><b>Não</b> foi feito pelo Google. É <b>open source</b>, gratuito e escrito em <b>C</b>, a mesma linguagem da base do Android: daí o <b>suporte nativo</b>.</li>
+                  <li>Biblioteca embutida <b>sem servidor</b>: lê e escreve direto no arquivo. <b>Zero configuração</b>; o Android gerencia.</li>
+                  <li>O banco é acessado pelo <b>nome</b> de qualquer classe do app, mas <b>não</b> de fora dele.</li>
+                  <li>Oferece <b>ACID</b> (atomicidade, consistência, isolamento, durabilidade).</li>
+                </ul>
+              </div>
+              <div>
+                <p class="code-cap">Receita: criar o banco</p>
+                <pre class="code"><code>public class MeuDatabase
+    extends SQLiteOpenHelper {
+  public MeuDatabase(Context c) {
+    <span class="c">// contexto, NOME, factory, VERSÃO</span>
+    super(c, "agenda", null, 1);
+  }
+  @Override
+  public void onCreate(
+      SQLiteDatabase db) {
+    db.execSQL("CREATE TABLE contatos"
+      + " (id INTEGER PRIMARY KEY"
+      + " AUTOINCREMENT,"
+      + " nome VARCHAR(40))");
+  }
+  @Override
+  public void onUpgrade(
+      SQLiteDatabase db,
+      int velha, int nova) { }
+}</code></pre>
+              </div>
+              <div>
+                <p class="code-cap">Receita: CRUD</p>
+                <pre class="code"><code>SQLiteDatabase db =
+    getWritableDatabase();
+<span class="c">// leitura: getReadableDatabase()</span>
+ContentValues v =
+    new ContentValues();
+v.put("nome", "Ana");
+db.insert("contatos", null, v);
+db.update("contatos", v,
+    "id = ?", args);
+db.delete("contatos",
+    "id = ?", args);
+Cursor cur = db.query("contatos",
+    null, null, null, null, null, null);
+while (cur.moveToNext()) {
+  String nome = cur.getString(1);
+}</code></pre>
+                <dl class="kv" style="margin-top:10px">
+                  <div><dt>SQLiteOpenHelper</dt><dd>a subclasse indicada pelo Google: <code>onCreate()</code> cria as tabelas, <code>onUpgrade()</code> atualiza</dd></div>
+                  <div><dt>getWritableDatabase() · getReadableDatabase()</dt><dd>abrem para gravar e para ler; devolvem um <code>SQLiteDatabase</code></dd></div>
+                  <div><dt>ContentValues</dt><dd>guarda os pares <b>coluna/valor</b> do insert e do update</dd></div>
+                  <div><dt>Cursor</dt><dd>o que <b>toda consulta</b> devolve: aponta para as linhas retornadas; percorra com <code>moveToFirst()</code> e <code>moveToNext()</code></dd></div>
+                  <div><dt>Listas</dt><dd><code>RecyclerView</code> + Adapter (<code>onCreateViewHolder</code>, <code>onBindViewHolder</code>, <code>getItemCount</code>) + <code>CardView</code></dd></div>
+                </dl>
+              </div>
+              <div>
+                <h4 class="h4">Comandos (quadro do material)</h4>
+                <div class="chips" role="list" aria-label="Suportados">
+                  <span class="chip yes" role="listitem">SELECT</span><span class="chip yes" role="listitem">INSERT</span><span class="chip yes" role="listitem">UPDATE</span><span class="chip yes" role="listitem">DELETE</span><span class="chip yes" role="listitem">ALTER TABLE (parcial)</span>
+                </div>
+                <div class="chips" role="list" aria-label="Não suportados" style="margin-top:8px">
+                  <span class="chip no" role="listitem">DELETE em várias tabelas</span><span class="chip no" role="listitem">FOREIGN KEY</span><span class="chip no" role="listitem">TRIGGERS</span><span class="chip no" role="listitem">RIGHT JOIN</span><span class="chip no" role="listitem">FULL OUTER JOIN</span><span class="chip no" role="listitem">GRANT</span><span class="chip no" role="listitem">REVOKE</span>
+                </div>
+                <p class="note">Versões atuais do SQLite já aceitam foreign key, triggers e RIGHT/FULL JOIN, mas na prova vale o quadro do material.</p>
+              </div>
+              <p class="tip"><b>Macete</b>CRUD = <b>C</b>adastro (insert), <b>R</b>ecuperação (query → Cursor), <b>U</b>pdate, <b>D</b>elete.</p>
+            </div>
+            <aside class="blk-side" aria-label="Teste-se do bloco D">
+              <p class="st">Teste-se</p>
+              <p class="side-hint">Responda de cabeça antes de abrir.</p>
+              <details class="flash"><summary><span>Subclasse indicada pelo Google para criar e conectar o banco?</span></summary><p><b>SQLiteOpenHelper</b>.</p></details>
+              <details class="flash"><summary><span>Métodos para gravar e para ler?</span></summary><p><b>getWritableDatabase()</b> e <b>getReadableDatabase()</b>.</p></details>
+              <details class="flash"><summary><span>O que toda consulta devolve?</span></summary><p>Um <b>Cursor</b>.</p></details>
+              <details class="flash"><summary><span>Quem guarda os pares coluna/valor do insert?</span></summary><p><b>ContentValues</b>.</p></details>
+              <details class="flash"><summary><span>Por que o SQLite é o mais indicado?</span></summary><p>É <b>open source e escrito em C</b>: suporte nativo no Android.</p></details>
+              <details class="flash"><summary><span>Dados primitivos privados em chave-valor?</span></summary><p><b>SharedPreferences</b>.</p></details>
+              <button type="button" class="rev-btn" aria-pressed="false"><span>Revisei este bloco</span></button>
+            </aside>
+          </div>
+        </section>
+
+        <section class="blk" id="pdm-E" data-b="E" data-w="4" data-short="Pasta res, classe R e layouts" tabindex="-1" aria-labelledby="pdm-E-t">
+          <header class="blk-head">
+            <span class="blk-tag">Bloco E</span>
+            <span class="stars" role="img" aria-label="Peso 4 de 5">★★★★<span class="off">★</span></span>
+            <span class="blk-uas">UAs 06 · 07 · 10</span>
+          </header>
+          <h3 class="blk-title" id="pdm-E-t">Recursos e layouts: pasta res, classe R, Linear, Relative e Constraint</h3>
+          <p class="why">Por que pesa: duas UAs de peso 4. Cobram em que pasta fica cada coisa, como referenciar e o comportamento padrão de cada layout.</p>
+          <div class="blk-body">
+            <div class="blk-main">
+              <div>
+                <h4 class="h4">A pasta res/</h4>
+                <ul class="tree">
+                  <li><code>drawable/</code><span>imagens: png, jpg, gif, 9-patch, formas</span></li>
+                  <li class="key"><code>mipmap/</code><span><b>ícones do app</b> em várias densidades</span></li>
+                  <li><code>layout/</code><span>as telas em XML</span></li>
+                  <li><code>menu/</code><span>os menus em XML</span></li>
+                  <li class="key"><code>values/</code><span><code>strings.xml</code>, <code>colors.xml</code>, <code>dimens.xml</code>, <code>styles.xml</code>, <code>arrays.xml</code></span></li>
+                  <li><code>anim/ · animator/</code><span>animações</span></li>
+                  <li><code>raw/</code><span>arquivos brutos (em <code>assets/</code> não ganham ID)</span></li>
+                  <li><code>xml/</code><span>XML lido com <code>getXML()</code></span></li>
+                </ul>
+                <p class="note">Os recursos <b>originais</b> do Android (layout, imagens, textos, menus, cores) ficam todos aqui. Dividir em subpastas serve para <b>organização e localização</b>, e para ter recursos alternativos (idioma, tablet × celular, orientação).</p>
+              </div>
+              <div class="cmp">
+                <div class="cmp-col">
+                  <p class="cmp-h">No XML</p>
+                  <ul class="ck">
+                    <li><code>android:text="@string/submit"</code></li>
+                    <li>Sintaxe: <code>@tipo/nome</code> (<code>@+id/</code> cria um ID)</li>
+                    <li><code>?</code> referencia atributo de estilo ou tema</li>
+                  </ul>
+                </div>
+                <div class="cmp-col">
+                  <p class="cmp-h">No Java</p>
+                  <ul class="ck">
+                    <li><code>R.string.submit</code></li>
+                    <li><code>img.setImageResource(R.drawable.myimage)</code></li>
+                    <li><code>getResources()</code> para pegar recursos</li>
+                  </ul>
+                </div>
+              </div>
+              <dl class="kv">
+                <div><dt>Classe R</dt><dd>gerada na <b>compilação</b> (ferramenta aapt), com um <b>ID inteiro</b> para cada recurso, em subclasses por tipo (<code>R.string</code>, <code>R.drawable</code>, <code>R.layout</code>, <code>R.id</code>). Faz a ponte XML ↔ Java. <b>Nunca edite à mão</b>: a próxima compilação sobrescreve.</dd></div>
+                <div><dt>strings.xml</dt><dd>em <code>res/values</code>: cada texto com nome (ID) e valor: <code>&lt;string name="submit"&gt;Enviar&lt;/string&gt;</code>. Deixa os textos <b>reutilizáveis</b> e padronizados.</dd></div>
+              </dl>
+              <div>
+                <h4 class="h4">Layouts</h4>
+                <div class="frames">
+                  <div class="frame">
+                    <div class="fr-ph" aria-hidden="true"><i style="top:8px;left:8px;right:8px;height:24px">1</i><i style="top:38px;left:8px;right:8px;height:24px">2</i><i style="top:68px;left:8px;right:8px;height:24px">3</i></div>
+                    <p class="fr-cap"><b>Linear vertical</b>um embaixo do outro</p>
+                  </div>
+                  <div class="frame">
+                    <div class="fr-ph" aria-hidden="true"><i style="top:8px;left:6%;width:26%;height:40px">1</i><i style="top:8px;left:37%;width:26%;height:40px">2</i><i style="top:8px;left:68%;width:26%;height:40px">3</i></div>
+                    <p class="fr-cap"><b>Linear horizontal</b>o <b>padrão</b> sem <code>orientation</code></p>
+                  </div>
+                  <div class="frame">
+                    <div class="fr-ph" aria-hidden="true"><i style="top:8px;left:8px;width:40%;height:26px">A</i><i style="top:42px;left:8px;width:40%;height:26px">B</i><i style="top:42px;left:56%;width:36%;height:26px">C</i></div>
+                    <p class="fr-cap"><b>Relative</b>B abaixo de A · C à direita de B</p>
+                  </div>
+                  <div class="frame">
+                    <div class="fr-ph" aria-hidden="true"><s style="top:57px;left:0;width:30%;height:2px"></s><s style="top:57px;right:0;width:30%;height:2px"></s><s style="top:0;left:calc(50% - 1px);width:2px;height:42px"></s><i style="top:42px;left:30%;width:40%;height:30px">V</i></div>
+                    <p class="fr-cap"><b>Constraint</b>presa por restrições</p>
+                  </div>
+                </div>
+              </div>
+              <div class="cards" style="--min:190px">
+                <div class="card"><b>LinearLayout</b>componentes um após o outro em <b>uma direção</b>: <code>android:orientation</code> vertical ou horizontal. <b>Sem orientation = horizontal.</b> O mais usado (mais fácil). <code>layout_weight</code> maior = o item <b>expande</b> e ocupa mais espaço.</div>
+                <div class="card"><b>RelativeLayout</b>cada filho em relação ao <b>pai</b> ou a <b>outro componente</b> (pelo ID): <code>layout_below</code>, <code>layout_toRightOf</code>, <code>layout_alignTop</code>. <b>Sem regras, todos vão para o canto superior esquerdo.</b> Contra: mudar um pode exigir ajustar os que dependem dele.</div>
+                <div class="card"><b>ConstraintLayout (UA10)</b>layouts complexos com hierarquia <b>plana</b> (sem aninhar), feito para o editor visual. Cada view precisa de pelo menos <b>1 restrição horizontal e 1 vertical</b>; sem restrição, vai para <b>[0,0]</b> no aparelho.</div>
+              </div>
+            </div>
+            <aside class="blk-side" aria-label="Teste-se do bloco E">
+              <p class="st">Teste-se</p>
+              <p class="side-hint">Responda de cabeça antes de abrir.</p>
+              <details class="flash"><summary><span>Pasta dos ícones do app em várias densidades?</span></summary><p><code>mipmap/</code>.</p></details>
+              <details class="flash"><summary><span>Como referenciar a string “submit” num layout XML?</span></summary><p><code>@string/submit</code> (no Java: <code>R.string.submit</code>).</p></details>
+              <details class="flash"><summary><span>LinearLayout sem <code>android:orientation</code> fica…</span></summary><p><b>Horizontal</b>.</p></details>
+              <details class="flash"><summary><span>O que acontece ao aumentar o <code>layout_weight</code>?</span></summary><p>O item <b>expande</b> e ocupa mais espaço.</p></details>
+              <details class="flash"><summary><span>RelativeLayout sem regras de posição?</span></summary><p>Todos no <b>canto superior esquerdo</b>.</p></details>
+              <details class="flash"><summary><span>O que é a classe R?</span></summary><p>Classe <b>gerada na compilação</b> com um ID para cada recurso. Não se edita.</p></details>
+              <button type="button" class="rev-btn" aria-pressed="false"><span>Revisei este bloco</span></button>
+            </aside>
+          </div>
+        </section>
+
+        <section class="blk" id="pdm-F" data-b="F" data-w="4" data-short="Menus e ActionBar" tabindex="-1" aria-labelledby="pdm-F-t">
+          <header class="blk-head">
+            <span class="blk-tag">Bloco F</span>
+            <span class="stars" role="img" aria-label="Peso 4 de 5">★★★★<span class="off">★</span></span>
+            <span class="blk-uas">UA 08</span>
+          </header>
+          <h3 class="blk-title" id="pdm-F-t">Menus: Options, ActionBar e Toolbar, contextual, PopUp e MenuInflater</h3>
+          <p class="why">Por que pesa: cada exercício descreve um menu ou um método e pede o nome. São poucos nomes, fáceis de fixar.</p>
+          <div class="blk-body">
+            <div class="blk-main">
+              <div class="cards" style="--min:200px">
+                <div class="card key"><b>ActionBar</b>o padrão de design <b>mais importante</b>: barra no <b>topo</b> com botões de ação, abas e menus. Partes: <b>ícone do app</b> · <b>botões de ação</b> · <b>action overflow</b> (menu flutuante com as ações pouco usadas ou que não couberam).</div>
+                <div class="card"><b>Toolbar</b>o widget (biblioteca appcompat) <b>recomendado</b> para fazer a barra do app; traz o Material Design para versões antigas.</div>
+                <div class="card"><b>OptionMenu</b>ações da tela inteira (buscar, configurações). Até a API 10 aparecia no rodapé; da 11 em diante vai para a barra (<code>showAsAction="ifRoom"</code>).</div>
+                <div class="card"><b>Menu contextual</b>ações sobre <b>um item</b> (apagar da lista). Abre com <b>clique longo</b> (pressionar e segurar) na view registrada com <code>registerForContextMenu()</code>. Modos: flutuante (1 item) ou barra de ação contextual (vários).</div>
+                <div class="card"><b>Menu PopUp</b>lista <b>vertical</b> ancorada numa view: aparece <b>abaixo</b> dela (ou acima, sem espaço) e some ao clicar fora. <code>new PopupMenu(this, v)</code> → inflar → <code>show()</code>.</div>
+                <div class="card"><b>MenuInflater</b><b>carrega (infla)</b> o XML do menu: <code>getMenuInflater().inflate(R.menu.x, menu)</code></div>
+              </div>
+              <div>
+                <h4 class="h4">Os 3 métodos que se sobrescrevem</h4>
+                <ol class="steps" style="grid-template-columns:minmax(0,1fr)">
+                  <li><b>onCreateOptionsMenu</b><b>infla</b> o XML do menu</li>
+                  <li class="key"><b>onPrepareOptionsMenu</b>roda <b>sempre antes</b> de mostrar: habilita, desabilita ou muda itens na hora (reexecute com <code>supportInvalidateOptionsMenu()</code>)</li>
+                  <li><b>onOptionsItemSelected</b>trata o <b>clique</b>: <code>getItemId()</code>; devolve <code>true</code> se tratou</li>
+                </ol>
+              </div>
+              <div>
+                <p class="code-cap">Exemplo</p>
+                <pre class="code"><code>@Override
+public boolean onCreateOptionsMenu(
+    Menu m) {
+  getMenuInflater()
+      .inflate(R.menu.main, m);
+  return true;
+}
+@Override
+public boolean onOptionsItemSelected(
+    MenuItem i) {
+  if (i.getItemId() == R.id.busca) {
+    buscar();
+    return true;
+  }
+  return super
+      .onOptionsItemSelected(i);
+}</code></pre>
+              </div>
+              <ul class="ck">
+                <li>Menus são XML em <code>res/menu/</code>; cada item tem <code>android:id</code>, <code>icon</code>, <code>title</code> e <code>showAsAction</code>.</li>
+                <li>Toolbar como barra: appcompat → activity estende <code>AppCompatActivity</code> → tema <code>NoActionBar</code> → Toolbar no layout (elevação de 4dp) → <code>setSupportActionBar(toolbar)</code> no <code>onCreate</code>.</li>
+                <li>A tela principal é a <code>MainActivity</code>; a activity é o <b>controller</b> (MVC) e o XML é a view.</li>
+                <li>Ligar direto (<code>ACTION_CALL</code>) exige a permissão <b>CALL_PHONE</b> no manifesto; enviar SMS por outro app (<code>ACTION_VIEW</code> com “sms:”) não exige.</li>
+              </ul>
+            </div>
+            <aside class="blk-side" aria-label="Teste-se do bloco F">
+              <p class="st">Teste-se</p>
+              <p class="side-hint">Responda de cabeça antes de abrir.</p>
+              <details class="flash"><summary><span>Quem carrega o XML do menu?</span></summary><p><b>MenuInflater</b>.</p></details>
+              <details class="flash"><summary><span>Método que roda sempre antes de o menu aparecer?</span></summary><p><b>onPrepareOptionsMenu</b>.</p></details>
+              <details class="flash"><summary><span>Lista abaixo da âncora, que some ao clicar fora?</span></summary><p><b>Menu PopUp</b>.</p></details>
+              <details class="flash"><summary><span>Menu que abre com clique longo?</span></summary><p><b>Menu contextual</b>.</p></details>
+              <details class="flash"><summary><span>Para onde vão as ações que não cabem na ActionBar?</span></summary><p>Para o <b>action overflow</b>.</p></details>
+              <details class="flash"><summary><span>Qual é a barra do aplicativo recomendada hoje?</span></summary><p>A <b>Toolbar</b>.</p></details>
+              <button type="button" class="rev-btn" aria-pressed="false"><span>Revisei este bloco</span></button>
+            </aside>
+          </div>
+        </section>
+
+        <section class="blk" id="pdm-G" data-b="G" data-w="4" data-short="Nativo × híbrido, sensores e Cordova" tabindex="-1" aria-labelledby="pdm-G-t">
+          <header class="blk-head">
+            <span class="blk-tag">Bloco G</span>
+            <span class="stars" role="img" aria-label="Peso 4 de 5">★★★★<span class="off">★</span></span>
+            <span class="blk-uas">UAs 01 · 13</span>
+          </header>
+          <h3 class="blk-title" id="pdm-G-t">Nativo × híbrido × PWA, sensores do aparelho e Cordova</h3>
+          <p class="why">Por que pesa: duas UAs de peso 4. A história do smartphone, a computação ubíqua e “qual sensor faz o quê” caem direto.</p>
+          <div class="blk-body">
+            <div class="blk-main">
+              <div>
+                <h4 class="h4">Linha do tempo</h4>
+                <ol class="tl">
+                  <li><span class="y">1991</span><span>Mark Weiser (Xerox) cria o termo <b>computação ubíqua</b></span></li>
+                  <li><span class="y">1993</span><span>A <b>IBM</b> lança o 1º smartphone (PDA + celular); não fez sucesso</span></li>
+                  <li><span class="y">2007</span><span><b>iPhone</b> (Apple + AT&amp;T): tela de toque <b>capacitiva</b>, sem teclado físico. <b>Define o padrão</b> de smartphone de hoje</span></li>
+                  <li><span class="y">2008</span><span>HTC G1 (T-Mobile): o <b>1º Android</b>, do Google, para concorrer com o iPhone</span></li>
+                  <li><span class="y">3G</span><span>o uso <b>explode</b>: acesso bom a conteúdo multimídia (no 2G era voz e SMS)</span></li>
+                  <li><span class="y">2017</span><span>no Brasil, o celular vira o <b>principal meio</b> de acesso à internet</span></li>
+                </ol>
+                <p class="note"><b>Computação ubíqua (pervasiva)</b> = computadores de vários tipos em todo lugar, interagindo com as pessoas de forma <b>imperceptível</b>: assistentes de voz, carros, automação residencial, IoT, wearables e smartphones.</p>
+              </div>
+              <div class="cmp">
+                <div class="cmp-col">
+                  <p class="cmp-h">Nativo</p>
+                  <ul class="ck">
+                    <li>Um app <b>por plataforma</b>: Android = <b>Java/Kotlin</b> (Android Studio); iOS = <b>Objective-C/Swift</b> (Xcode)</li>
+                    <li>Acesso <b>total</b> ao hardware, <b>sem restrições</b>, com os padrões de interface da plataforma</li>
+                    <li>Plataformas <b>incompatíveis</b>: precisa <b>reescrever</b> para a outra</li>
+                    <li>Melhor para apps <b>complexos</b>, com muito hardware</li>
+                  </ul>
+                </div>
+                <div class="cmp-col">
+                  <p class="cmp-h">Híbrido</p>
+                  <ul class="ck">
+                    <li><b>HTML, CSS e JavaScript</b> numa <b>WebView</b> (navegador oculto)</li>
+                    <li><b>Uma base de código</b> e uma equipe web: mais simples e barato</li>
+                    <li>Acesso nativo <b>por plugins</b></li>
+                    <li>Bom para apps simples. Ionic e React Native partem da web e <b>geram apps nativos</b>, com desempenho próximo</li>
+                    <li>Desenvolver sai mais barato, mas o material lembra que os <b>custos de apoio</b> podem passar os de um nativo</li>
+                  </ul>
+                </div>
+                <div class="cmp-col">
+                  <p class="cmp-h">PWA</p>
+                  <ul class="ck">
+                    <li>Um <b>site com cara de app</b>: ícone e <b>cache</b> para funcionar <b>offline</b></li>
+                    <li>Não precisa de loja</li>
+                    <li>Ex.: Quasar (Vue.js), Ionic</li>
+                  </ul>
+                </div>
+              </div>
+              <div>
+                <h4 class="h4">Sensores: qual faz o quê</h4>
+                <div class="cards" style="--min:180px">
+                  <div class="card"><b>Acelerômetro</b><b>movimento</b> e aceleração nos eixos X, Y e Z: passos, retrato ↔ paisagem, realidade aumentada</div>
+                  <div class="card key"><b>Giroscópio</b><b>orientação e inclinação</b>: jogo de corrida com o aparelho parado</div>
+                  <div class="card"><b>Magnetômetro</b>campo magnético, o <b>norte</b>: <b>bússola</b>. Para rotas, junta-se ao acelerômetro e ao GPS</div>
+                  <div class="card"><b>GPS</b>posição por <b>satélites</b>; funciona <b>sem dados móveis</b>; falha no subsolo e com tempo muito nublado; gasta muita bateria</div>
+                  <div class="card"><b>Proximidade</b>desliga a tela quando o celular encosta na <b>orelha</b></div>
+                  <div class="card"><b>Luz ambiente</b>ajusta o <b>brilho</b> (economiza bateria)</div>
+                  <div class="card"><b>Barômetro</b>pressão do ar: clima e <b>altitude</b></div>
+                  <div class="card"><b>Câmera</b>fotos, vídeos, QR Code e código de barras</div>
+                </div>
+              </div>
+              <div>
+                <h4 class="h4">Apache Cordova (acesso nativo no híbrido)</h4>
+                <dl class="kv">
+                  <div><dt>Web App</dt><dd>o código: <code>index.html</code> e o <code>config.xml</code> (parâmetros, orientação)</dd></div>
+                  <div><dt>WebView</dt><dd>fornece <b>toda a interface</b></dd></div>
+                  <div><dt>Cordova Plugins</dt><dd>a <b>ponte</b> com as APIs nativas. Os básicos são os <b>Core Plugins</b> (câmera, GPS, bateria, contatos, acelerômetro)</dd></div>
+                </dl>
+                <p class="note">Um projeto novo <b>não vem com plugins</b>: até os principais precisam ser adicionados. Alternativas: <b>Titanium</b> (Appcelerator, 2008; desde 2015 só pago) e o <b>Capacitor</b>.</p>
+              </div>
+              <p class="note" style="margin:0">Desafios do móvel: CPU, RAM e <b>bateria</b> limitadas, telas e resoluções muito variadas, toque e teclado virtual, conexão instável (usar cache).</p>
+            </div>
+            <aside class="blk-side" aria-label="Teste-se do bloco G">
+              <p class="st">Teste-se</p>
+              <p class="side-hint">Responda de cabeça antes de abrir.</p>
+              <details class="flash"><summary><span>Detecta a inclinação com o aparelho parado?</span></summary><p><b>Giroscópio</b>.</p></details>
+              <details class="flash"><summary><span>Faz o app de bússola funcionar?</span></summary><p><b>Magnetômetro</b>.</p></details>
+              <details class="flash"><summary><span>O GPS precisa de internet?</span></summary><p><b>Não</b>: usa sinais de satélites.</p></details>
+              <details class="flash"><summary><span>No Cordova, a ponte com as APIs nativas é…</span></summary><p>Os <b>plugins</b> (Core Plugins).</p></details>
+              <details class="flash"><summary><span>Linguagens nativas de Android e iOS?</span></summary><p><b>Java/Kotlin</b> e <b>Objective-C/Swift</b>.</p></details>
+              <details class="flash"><summary><span>Quem definiu o padrão de smartphone de hoje?</span></summary><p>O <b>iPhone</b> (Apple, 2007).</p></details>
+              <button type="button" class="rev-btn" aria-pressed="false"><span>Revisei este bloco</span></button>
+            </aside>
+          </div>
+        </section>
+
+        <section class="blk" id="pdm-H" data-b="H" data-w="4" data-short="Java essencial e Android Studio" tabindex="-1" aria-labelledby="pdm-H-t">
+          <header class="blk-head">
+            <span class="blk-tag">Bloco H</span>
+            <span class="stars" role="img" aria-label="Peso 4 de 5">★★★★<span class="off">★</span></span>
+            <span class="blk-uas">UAs 03 · 02</span>
+          </header>
+          <h3 class="blk-title" id="pdm-H-t">Java essencial e o ambiente: Android Studio, Gradle e emulador</h3>
+          <p class="why">Por que pesa: a UA03 (peso 4) cobra tipos, modificadores e orientação a objetos; a UA02, as ferramentas da IDE.</p>
+          <div class="blk-body">
+            <div class="blk-main">
+              <div>
+                <h4 class="h4">Tipos primitivos</h4>
+                <dl class="kv">
+                  <div><dt>byte</dt><dd>de <b>−128 a 127</b> (40000 não cabe)</dd></div>
+                  <div><dt>short · int · long</dt><dd>inteiros (<code>int x = 645;</code> ✓)</dd></div>
+                  <div><dt>float · double</dt><dd>com vírgula; float leva <code>f</code>: <code>3.5f</code> (não cabe num int)</dd></div>
+                  <div><dt>char · boolean</dt><dd>um caractere · só <code>true</code> ou <code>false</code> (boolean 10 é inválido)</dd></div>
+                </dl>
+                <p class="note">Tipos por <b>referência</b> são classes (ex.: <code>String</code>, uma lista de char). Java é estaticamente tipada.</p>
+              </div>
+              <div class="cmp">
+                <div class="cmp-col">
+                  <p class="cmp-h">Modificadores</p>
+                  <ul class="ck">
+                    <li><code>public</code>: todos acessam</li>
+                    <li><code>protected</code>: pacote (e subclasses)</li>
+                    <li><code>private</code>: <b>só a própria classe</b></li>
+                    <li><code>static</code>: usa sem instanciar (não é de acesso)</li>
+                    <li><code>final</code>: não pode ser redefinido</li>
+                    <li><code>abstract</code>: declara sem implementar</li>
+                  </ul>
+                </div>
+                <div class="cmp-col">
+                  <p class="cmp-h">Orientação a objetos</p>
+                  <ul class="ck">
+                    <li><b>Encapsulamento</b>: esconde os detalhes internos</li>
+                    <li><b>Herança</b>: <code>extends</code> (Cachorro extends Mamifero)</li>
+                    <li><b>Interface</b>: <code>implements</code>; ações obrigatórias</li>
+                    <li><b>Polimorfismo</b>: assumir várias formas</li>
+                    <li><b>Sobrecarga</b>: mesmo nome, <b>parâmetros diferentes</b></li>
+                  </ul>
+                </div>
+              </div>
+              <div class="cards" style="--min:170px">
+                <div class="card"><b>Operadores</b><code>%</code> = resto (17 % 5 = <b>2</b>; 5 % 2 = 1) · <code>++</code> e <code>--</code> = incremento e decremento (unários) · <code>x += 10</code></div>
+                <div class="card"><b>Laços</b><code>while</code> testa antes (pode nem rodar) · <code>do…while</code> roda <b>pelo menos 1 vez</b> · <code>for (int x = 0; x &lt;= 10; x++)</code> · <code>break</code> interrompe</div>
+              </div>
+              <div>
+                <h4 class="h4">Android Studio e ferramentas</h4>
+                <dl class="kv">
+                  <div><dt>Android Studio</dt><dd>a IDE <b>oficial</b> (2013), baseada no <b>IntelliJ IDEA</b> (JetBrains). Antes: <b>Eclipse</b> (a 1ª, com o plugin ADT), NetBeans; outras: Visual Studio (Xamarin, C#), RAD Studio (Delphi).</dd></div>
+                  <div><dt>Gradle</dt><dd><b>automatiza o build</b>; funciona até pela linha de comando, <b>sem</b> o Android Studio</dd></div>
+                  <div><dt>Break point</dt><dd><b>pausa</b> a execução numa linha para ver as variáveis</dd></div>
+                  <div><dt>Monitor de recursos</dt><dd>mostra o uso de <b>RAM e CPU</b>; evita consumo descontrolado</dd></div>
+                  <div><dt>Android Emulator</dt><dd>o emulador <b>oficial</b> do SDK. O <b>AVD</b> define CPU, RAM, tela, sensores e câmera, e simula ligação, SMS, bateria e GPS.</dd></div>
+                  <div><dt>Outros emuladores</dt><dd>BlueStacks, Genymotion (no VirtualBox; pago) e Android x86. Teste também num <b>aparelho real</b>.</dd></div>
+                </dl>
+              </div>
+            </div>
+            <aside class="blk-side" aria-label="Teste-se do bloco H">
+              <p class="st">Teste-se</p>
+              <p class="side-hint">Responda de cabeça antes de abrir.</p>
+              <details class="flash"><summary><span>Modificador que só a própria classe acessa?</span></summary><p><code>private</code>.</p></details>
+              <details class="flash"><summary><span>Laço que executa pelo menos uma vez?</span></summary><p><code>do…while</code>.</p></details>
+              <details class="flash"><summary><span>Quanto é 17 % 5?</span></summary><p><b>2</b> (o resto).</p></details>
+              <details class="flash"><summary><span>Mesmo nome de método, parâmetros diferentes?</span></summary><p><b>Sobrecarga</b>.</p></details>
+              <details class="flash"><summary><span>Função do Gradle?</span></summary><p><b>Automatizar o build</b>, até sem o Android Studio.</p></details>
+              <details class="flash"><summary><span>Recurso que pausa a execução para investigar?</span></summary><p><b>Break point</b>.</p></details>
+              <button type="button" class="rev-btn" aria-pressed="false"><span>Revisei este bloco</span></button>
+            </aside>
+          </div>
+        </section>
+
+        <section class="blk" id="pdm-I" data-b="I" data-w="4" data-short="TypeScript e Ionic" tabindex="-1" aria-labelledby="pdm-I-t">
+          <header class="blk-head">
+            <span class="blk-tag">Bloco I</span>
+            <span class="stars" role="img" aria-label="Peso 4 de 5">★★★★<span class="off">★</span></span>
+            <span class="blk-uas">UAs 15 · 16</span>
+          </header>
+          <h3 class="blk-title" id="pdm-I-t">TypeScript (tipos, let/var/const, laços) e o Ionic</h3>
+          <p class="why">Por que pesa: duas UAs de peso 4. Cai código de TypeScript para ler e os nomes das ferramentas do Ionic.</p>
+          <div class="blk-body">
+            <div class="blk-main">
+              <p class="note" style="margin:0"><b>TypeScript</b> = superconjunto do JavaScript com <b>tipos</b> e orientação a objetos; é <b>convertido (transpilado) para JavaScript</b>. Usado no Ionic, no Angular e no React.</p>
+              <div class="cmp">
+                <div class="cmp-col"><p class="cmp-h"><code>var</code></p><p class="cmp-q">escopo de <b>função</b> (visível na função toda)</p></div>
+                <div class="cmp-col"><p class="cmp-h"><code>let</code></p><p class="cmp-q">escopo de <b>bloco</b>: usar fora do <code>if</code> ou do laço = <b>erro</b></p></div>
+                <div class="cmp-col"><p class="cmp-h"><code>const</code></p><p class="cmp-q">bloco, como o let; não pode ser <b>reatribuída</b> (os valores dos atributos existentes podem mudar)</p></div>
+              </div>
+              <pre class="code"><code>function fun(p: boolean) {
+  let a = 100;
+  if (p) { let b = a + 1; }
+  <span class="c">// ERRO: b só existe dentro do if</span>
+  return b;
+}</code></pre>
+              <dl class="kv">
+                <div><dt>boolean · number · string</dt><dd>number aceita 23, 499.99, 0xf00d, 0b1010, 0o744; string com aspas simples, duplas ou template <code>`Oi ${nome}`</code></dd></div>
+                <div><dt>Array</dt><dd><code>let l: string[]</code> ou <code>let l: Array&lt;string&gt;</code> (índice começa em 0)</dd></div>
+                <div><dt>Tupla</dt><dd><code>let t: [string, number]</code> → <code>["ola", 23]</code> ✓ · <code>[23, "ola"]</code> ✗</dd></div>
+                <div><dt>enum</dt><dd><code>enum Cores {Vermelho, Azul}</code>: <code>Cores.Vermelho</code> = 0; <code>Cores[1]</code> = "Azul"</dd></div>
+                <div><dt>any · Object</dt><dd><code>any</code> aceita qualquer tipo e o compilador não confere; com <code>Object</code> ele confere</dd></div>
+                <div><dt>interface</dt><dd>conjunto de <b>exigências</b> que um objeto ou classe deve atender (<code>interface Pessoa { nome: string }</code>)</dd></div>
+                <div><dt>class · function</dt><dd>herança com <code>extends</code>; funções com nome ou anônimas</dd></div>
+              </dl>
+              <div>
+                <h4 class="h4">for…in × for…of, com <code>lista = [4, 5, 6]</code></h4>
+                <div class="cmp">
+                  <div class="cmp-col"><p class="cmp-h"><code>for…in</code></p><p class="cmp-q">percorre as <b>chaves</b> (índices)</p><div class="chips"><span class="chip">"0"</span><span class="chip">"1"</span><span class="chip">"2"</span></div></div>
+                  <div class="cmp-col"><p class="cmp-h"><code>for…of</code></p><p class="cmp-q">percorre os <b>valores</b></p><div class="chips"><span class="chip">4</span><span class="chip">5</span><span class="chip">6</span></div></div>
+                </div>
+                <p class="note">Exercício clássico: <code>acao(10)</code> com <code>while (q &gt; 0)</code> mostrando quando <code>q % 2 != 0</code> → <b>9, 7, 5, 3 e 1</b>.</p>
+              </div>
+              <div>
+                <h4 class="h4">Ionic</h4>
+                <dl class="kv">
+                  <div><dt>O que é</dt><dd>framework <b>híbrido</b> criado em <b>2013 pela Drifty Co.</b>: HTML5, CSS e JS numa WebView, uma base para Android e iOS</dd></div>
+                  <div><dt>Angular</dt><dd>usava o Angular (do Google); no <b>Ionic 4</b>, graças ao <b>Stencil</b>, <b>não depende mais só dele</b> (React, Vue ou JS puro)</dd></div>
+                  <div><dt>Capacitor</dt><dd>faz o app web rodar como nativo e <b>acessar recursos nativos</b> por APIs e plugins (alternativa ao Cordova)</dd></div>
+                  <div><dt>Ionic DevApp</dt><dd><b>testes rápidos</b> no aparelho, sem dependências como o Cordova</dd></div>
+                  <div><dt>Ionic Studio</dt><dd>reúne os componentes de desenvolvimento (substituiu o Creator)</dd></div>
+                  <div><dt>Platform Continuity</dt><dd>a <b>aparência</b> dos componentes se adapta ao SO (Android ou iOS)</dd></div>
+                  <div><dt>Pré-requisito</dt><dd><b>Node.js</b> (npm): <code>npm install -g cordova ionic</code></dd></div>
+                </dl>
+                <div class="cards" style="--min:180px;margin-top:10px">
+                  <div class="card"><b class="mono">ionic start MyApp tabs</b><b>cria</b> o projeto; templates: blank, tabs, sidemenu</div>
+                  <div class="card key"><b class="mono">ionic serve</b>compila e roda no <b>navegador</b></div>
+                </div>
+                <p class="note">Vantagens: multiplataforma, produtividade (devs front-end), menos tempo e custo, prototipação, ótima documentação e geração de <b>PWA</b>.</p>
+              </div>
+            </div>
+            <aside class="blk-side" aria-label="Teste-se do bloco I">
+              <p class="st">Teste-se</p>
+              <p class="side-hint">Responda de cabeça antes de abrir.</p>
+              <details class="flash"><summary><span>Palavras que declaram variáveis no TypeScript?</span></summary><p><code>let</code>, <code>var</code> e <code>const</code>.</p></details>
+              <details class="flash"><summary><span>for…in × for…of?</span></summary><p><b>Chaves</b> × <b>valores</b>.</p></details>
+              <details class="flash"><summary><span>Array de strings em TypeScript?</span></summary><p><code>let lista: Array&lt;string&gt;</code> (ou <code>string[]</code>).</p></details>
+              <details class="flash"><summary><span>Quem criou o Ionic e quando?</span></summary><p><b>Drifty Co., em 2013</b>.</p></details>
+              <details class="flash"><summary><span>Comando que roda o projeto no navegador?</span></summary><p><code>ionic serve</code>.</p></details>
+              <details class="flash"><summary><span>A aparência muda conforme o SO do aparelho?</span></summary><p><b>Platform Continuity</b>.</p></details>
+              <button type="button" class="rev-btn" aria-pressed="false"><span>Revisei este bloco</span></button>
+            </aside>
+          </div>
+        </section>
+
+        <section class="blk" id="pdm-J" data-b="J" data-w="3" data-short="Mockups, design e publicação" tabindex="-1" aria-labelledby="pdm-J-t">
+          <header class="blk-head">
+            <span class="blk-tag">Bloco J</span>
+            <span class="stars" role="img" aria-label="Peso 3 de 5">★★★<span class="off">★★</span></span>
+            <span class="blk-uas">UAs 04 · 10 · 14</span>
+          </header>
+          <h3 class="blk-title" id="pdm-J-t">Mockups, guias de design (Material × Apple) e publicação nas lojas</h3>
+          <p class="why">Por que pesa: três UAs de peso 3, com perguntas diretas de nome e de comparação.</p>
+          <div class="blk-body">
+            <div class="blk-main">
+              <div>
+                <h4 class="h4">Mockups</h4>
+                <p class="note" style="margin:0 0 10px">Rascunho da interface usado no levantamento de requisitos para <b>validar as ideias iniciais</b> antes de programar. Reduz custo e retrabalho e facilita a <b>ideação</b> e o desenvolvimento <b>colaborativo</b> com o cliente.</p>
+                <div class="cards" style="--min:160px">
+                  <div class="card"><b>Baixa fidelidade</b>papel e caneta, quadro, <b>Balsamiq</b>; rápido, barato, descartável</div>
+                  <div class="card"><b>Média fidelidade</b><b>Draw.io</b>, <b>Mockflow</b>; mostra a hierarquia e o <b>fluxo</b> de navegação</div>
+                  <div class="card"><b>Alta fidelidade</b><b>Figma</b>, <b>Adobe XD</b>, <b>Sketch</b>; tem alguma função e visual próximo do final</div>
+                </div>
+                <dl class="kv" style="margin-top:10px">
+                  <div><dt>Detalhamento</dt><dd>quantos detalhes da interface o desenho suporta</dd></div>
+                  <div><dt>Grau de funcionalidade</dt><dd>o quanto o modelo funciona</dd></div>
+                  <div><dt>Similaridade de interação</dt><dd>a <b>sensação de que o app já está semifuncional</b></dd></div>
+                  <div><dt>Refinamento estético</dt><dd>a semelhança <b>visual</b> com o resultado</dd></div>
+                </dl>
+                <p class="note">As 4 dimensões de fidelidade são de Mayhew.</p>
+              </div>
+              <div class="cmp">
+                <div class="cmp-col">
+                  <p class="cmp-h">Android · Material Design</p>
+                  <ul class="ck">
+                    <li>Guia de design <b>visual, de movimento e de interação</b> do Google</li>
+                    <li>O Android pede <b>não só</b> as diretrizes visuais e de navegação, mas também as de qualidade (compatibilidade, desempenho, segurança)</li>
+                    <li>Diretrizes: <b>usabilidade, animação, layout</b>, padrão, estilo e componentes</li>
+                    <li>Ação principal = <b>botão de ação flutuante</b></li>
+                    <li>Barra do app = marca, navegação e pesquisa</li>
+                    <li><b>Gaveta de navegação</b> = mostrar e ocultar a navegação</li>
+                  </ul>
+                </div>
+                <div class="cmp-col">
+                  <p class="cmp-h">iOS · Apple</p>
+                  <ul class="ck">
+                    <li><b>Clareza</b>: texto legível, ícones precisos</li>
+                    <li><b>Deferência</b>: a interface não compete com o conteúdo</li>
+                    <li><b>Profundidade</b>: camadas visuais e movimento realista que mostram hierarquia</li>
+                  </ul>
+                </div>
+              </div>
+              <div>
+                <h4 class="h4">Publicação</h4>
+                <div class="vs" role="table" aria-label="Google Play comparado com a Apple App Store">
+                  <div class="vs-row vs-h" role="row"><span role="columnheader">Item</span><span role="columnheader">Google Play</span><span role="columnheader">Apple App Store</span></div>
+                  <div class="vs-row" role="row"><span role="rowheader">Conta</span><span role="cell"><b>US$ 25, uma vez</b></span><span role="cell"><b>US$ 99 por ano</b>; empresa precisa do número DUNS</span></div>
+                  <div class="vs-row" role="row"><span role="rowheader">Onde gerar</span><span role="cell">qualquer computador; <code>.apk</code> <b>assinado</b></span><span role="cell"><b>Mac com Xcode</b>, mesmo usando Ionic</span></div>
+                  <div class="vs-row" role="row"><span role="rowheader">Revisão</span><span role="cell">processo mais simples</span><span role="cell"><b>testes rígidos</b> de desempenho, qualidade e segurança; recusa beta e app incompleto</span></div>
+                </div>
+                <ol class="steps" style="margin-top:10px">
+                  <li><b>keytool</b>gera a chave privada</li>
+                  <li><b>jarsigner</b>assina o .apk</li>
+                  <li><b>zipalign</b>otimiza o arquivo final</li>
+                  <li><b>Play Console</b>envia (teste interno, fechado, aberto ou produção)</li>
+                </ol>
+                <ul class="ck" style="margin-top:10px">
+                  <li>As normas das duas lojas = <b>princípios de cada empresa + legislação</b> de onde o app é distribuído.</li>
+                  <li>As duas exigem <b>conta de desenvolvedor paga</b> (e aceitar o contrato) e ficam com <b>30%</b> do faturamento do app.</li>
+                  <li>As duas têm regras <b>explícitas</b> de privacidade: política de privacidade clara e <b>permissões mínimas</b> (nada de câmera ou microfone sem necessidade).</li>
+                  <li>No iOS, o Ionic gera um <code>.xcworkspace</code> (<code>ionic cordova build ios --prod</code>), que é aberto no Xcode.</li>
+                </ul>
+              </div>
+            </div>
+            <aside class="blk-side" aria-label="Teste-se do bloco J">
+              <p class="st">Teste-se</p>
+              <p class="side-hint">Responda de cabeça antes de abrir.</p>
+              <details class="flash"><summary><span>Uma das principais funções do mockup?</span></summary><p><b>Validar as ideias iniciais</b> antes de desenvolver.</p></details>
+              <details class="flash"><summary><span>“Similaridade de interação” significa…</span></summary><p>A <b>sensação de que o app já está semifuncional</b>.</p></details>
+              <details class="flash"><summary><span>Os 3 temas que diferenciam o iOS?</span></summary><p><b>Clareza, deferência e profundidade</b>.</p></details>
+              <details class="flash"><summary><span>Como destacar a ação principal no Material Design?</span></summary><p>Com um <b>botão de ação flutuante</b>.</p></details>
+              <details class="flash"><summary><span>Loja com política rígida de testes de desempenho?</span></summary><p>A <b>Apple App Store</b>.</p></details>
+              <details class="flash"><summary><span>Quanto custa a conta de desenvolvedor?</span></summary><p>Google: <b>US$ 25 uma vez</b>. Apple: <b>US$ 99 por ano</b>.</p></details>
+              <button type="button" class="rev-btn" aria-pressed="false"><span>Revisei este bloco</span></button>
+            </aside>
+          </div>
+        </section>
+
+        <section class="blk final" id="pdm-final" tabindex="-1" aria-labelledby="pdm-final-t">
+          <header class="blk-head"><span class="blk-tag">Revisão final</span><span class="blk-uas">5 minutos antes da prova</span></header>
+          <h3 class="blk-title" id="pdm-final-t">Se a questão fala em… a resposta é…</h3>
+          <div class="drill-top">
+            <p>No modo treino as respostas ficam escondidas: toque em cada item para conferir.</p>
+            <button type="button" class="drill-toggle" aria-pressed="false" aria-controls="pdm-drill">Modo treino</button>
+          </div>
+          <ol class="drill" id="pdm-drill">
+            <li><details open><summary><span>Tela com a qual o usuário interage</span></summary><p>Activity</p></details></li>
+            <li><details open><summary><span>1º método e único obrigatório</span></summary><p>onCreate() (chama setContentView)</p></details></li>
+            <li><details open><summary><span>Salvar os dados antes de sair</span></summary><p>onPause()</p></details></li>
+            <li><details open><summary><span>Tempo visível · tempo em primeiro plano</span></summary><p>onStart–onStop · onResume–onPause</p></details></li>
+            <li><details open><summary><span>Parou e voltou</span></summary><p>onStop → onRestart → onStart → onResume</p></details></li>
+            <li><details open><summary><span>Visível sem foco · invisível na memória</span></summary><p>Paused · Stopped</p></details></li>
+            <li><details open><summary><span>Pilha de activities</span></summary><p>LIFO</p></details></li>
+            <li><details open><summary><span>Tela inicial no manifesto</span></summary><p>intent-filter com MAIN + LAUNCHER</p></details></li>
+            <li><details open><summary><span>Fecha e destrói a activity</span></summary><p>finish()</p></details></li>
+            <li><details open><summary><span>Diz a classe · declara uma ação para outro app</span></summary><p>Intent explícito · implícito</p></details></li>
+            <li><details open><summary><span>Abrir tela levando um dado</span></summary><p>new Intent(contexto, Tela.class) + putExtra("chave", valor)</p></details></li>
+            <li><details open><summary><span>Pegar os dados na tela aberta</span></summary><p>getIntent().getExtras() ou getStringExtra("chave")</p></details></li>
+            <li><details open><summary><span>Abrir e receber um resultado de volta</span></summary><p>startActivityForResult + onActivityResult</p></details></li>
+            <li><details open><summary><span>Sem sessão · opcional · load balancer · links na resposta</span></summary><p>Stateless · code-on-demand · camadas · hypermedia</p></details></li>
+            <li><details open><summary><span>Obter · criar · atualizar · remover</span></summary><p>GET · POST · PUT · DELETE</p></details></li>
+            <li><details open><summary><span>REST × SOAP</span></summary><p>REST é mais leve, só HTTP; SOAP é padrão rígido</p></details></li>
+            <li><details open><summary><span>Criar e conectar o banco</span></summary><p>SQLiteOpenHelper: onCreate (tabelas) + onUpgrade</p></details></li>
+            <li><details open><summary><span>Gravar · ler · par coluna/valor · resultado da consulta</span></summary><p>getWritableDatabase · getReadableDatabase · ContentValues · Cursor</p></details></li>
+            <li><details open><summary><span>Primitivos privados em chave-valor</span></summary><p>SharedPreferences</p></details></li>
+            <li><details open><summary><span>Por que o SQLite</span></summary><p>Open source, escrito em C, sem servidor, privado do app, ACID</p></details></li>
+            <li><details open><summary><span>Ícones · textos · classe gerada</span></summary><p>mipmap/ · res/values/strings.xml (@string/nome) · R (não editar)</p></details></li>
+            <li><details open><summary><span>Linear sem orientation · weight maior · Relative sem regra</span></summary><p>Horizontal · expande · canto superior esquerdo</p></details></li>
+            <li><details open><summary><span>Infla o XML · antes de mostrar · clique longo · abaixo da âncora</span></summary><p>MenuInflater · onPrepareOptionsMenu · contextual · PopUp</p></details></li>
+            <li><details open><summary><span>Inclinação · norte · orelha · brilho · altitude</span></summary><p>Giroscópio · magnetômetro · proximidade · luz · barômetro</p></details></li>
+            <li><details open><summary><span>HTML/CSS/JS na WebView · acesso total ao hardware</span></summary><p>Híbrido (com plugins) · nativo</p></details></li>
+            <li><details open><summary><span>let · var · for…in · for…of</span></summary><p>Bloco · função · chaves · valores</p></details></li>
+            <li><details open><summary><span>Ionic: quem criou · roda no navegador · teste rápido · acesso nativo</span></summary><p>Drifty Co. (2013) · ionic serve · DevApp · Capacitor</p></details></li>
+            <li><details open><summary><span>Apple × Google na publicação</span></summary><p>US$ 99/ano, Mac com Xcode, testes rígidos × US$ 25 uma vez, .apk assinado</p></details></li>
+            <li><details open><summary><span>Só a própria classe · executa 1 vez · resto</span></summary><p>private · do…while · %</p></details></li>
+            <li><details open><summary><span>Build · pausa a execução · RAM e CPU · hardware emulado</span></summary><p>Gradle · break point · monitor de recursos · AVD</p></details></li>
+          </ol>
+        </section>
+      </div>
+
+      <div class="rs-end">
+        <p>Revisou? Agora confira no simulado: as aulas marcadas “cai muito” aparecem em toda rodada.</p>
+        <button type="button" class="redo rs-go-sim">Fazer o simulado de Dispositivos Móveis</button>
+      </div>
+    </article>
+
+  </section>
+<!-- resumo:resumo:end -->
 </div>
 
 <script>
@@ -528,6 +2760,8 @@ var BANK = {"es": {"name": "Engenharia de Software", "code": "ES", "topics": {"1
     if (store.done[store.tab]) store.tab = ORDER.filter(function (k) { return !store.done[k]; })[0] || "es";
   }
   if (!BANK[store.tab]) store.tab = "es";
+  if (store.mode !== "res") store.mode = "sim";
+  if (!store.rev || typeof store.rev !== "object") store.rev = {};
 
   function ds(k) {
     var s = store.d[k];
@@ -797,10 +3031,110 @@ var BANK = {"es": {"name": "Engenharia de Software", "code": "ES", "topics": {"1
     if (el) document.documentElement.style.setProperty("--sheet-h", el.offsetHeight + "px");
   }
 
+  // Resumo: mapa de peso e índice vêm dos próprios blocos (data-b, data-w, data-short)
+  var rsBuilt = false;
+  function buildResumos() {
+    if (rsBuilt) return;
+    rsBuilt = true;
+    var arts = document.querySelectorAll(".rs");
+    Array.prototype.forEach.call(arts, function (art) {
+      var blocks = Array.prototype.slice.call(art.querySelectorAll(".blk[data-b]"));
+      var sorted = blocks.slice().sort(function (a, b) {
+        return (+b.dataset.w - +a.dataset.w) || (a.dataset.b < b.dataset.b ? -1 : 1);
+      });
+      art.querySelector(".wmap").innerHTML = sorted.map(function (b) {
+        var w = +b.dataset.w;
+        return '<li><button type="button" class="wrow" data-go="' + b.id + '" aria-label="Bloco ' + b.dataset.b + ": " +
+          esc(b.dataset.short) + ". Peso " + w + ' de 5. Ir para o bloco">' +
+          '<span class="wlet" aria-hidden="true">' + b.dataset.b + "</span>" +
+          '<span class="wname" aria-hidden="true">' + esc(b.dataset.short) + "</span>" +
+          '<span class="wbar" aria-hidden="true"><i style="width:' + w * 20 + '%"></i></span>' +
+          '<span class="wval" aria-hidden="true">' + w + "/5</span></button></li>";
+      }).join("");
+      var dots = art.querySelector(".rs-dots");
+      dots.style.setProperty("--n", blocks.length);
+      dots.innerHTML = blocks.map(function (b) {
+        return '<button type="button" class="rs-dot' + (+b.dataset.w >= 5 ? " w5" : "") + '" data-go="' + b.id +
+          '" data-b="' + b.dataset.b + '">' + b.dataset.b + "</button>";
+      }).join("");
+    });
+    document.getElementById("rs-picks").innerHTML = Array.prototype.map.call(arts, function (a) {
+      return '<button type="button" class="rs-pick" data-k="' + a.dataset.k + '">' + esc(BANK[a.dataset.k].name) + "</button>";
+    }).join("");
+  }
+
+  function renderRev(k) {
+    var art = document.getElementById("rs-" + k);
+    if (!art) return;
+    var rev = store.rev[k] || {}, blocks = art.querySelectorAll(".blk[data-b]"), n = 0;
+    Array.prototype.forEach.call(blocks, function (b) {
+      var id = b.dataset.b, on = !!rev[id];
+      if (on) n++;
+      b.classList.toggle("is-rev", on);
+      var btn = b.querySelector(".rev-btn");
+      if (btn) btn.setAttribute("aria-pressed", on ? "true" : "false");
+      var dot = art.querySelector('.rs-dot[data-b="' + id + '"]');
+      if (dot) {
+        dot.classList.toggle("done", on);
+        dot.setAttribute("aria-label", "Bloco " + id + ": " + b.dataset.short + (on ? ", revisado" : ""));
+      }
+      var row = art.querySelector('.wrow[data-go="' + b.id + '"]');
+      if (row) row.classList.toggle("is-rev", on);
+    });
+    var total = blocks.length;
+    art.querySelector(".rs-count").textContent = n + " de " + total + " blocos revisados";
+    art.querySelector(".rs-count2").innerHTML = "Revisados <b>" + n + "/" + total + "</b>";
+    art.querySelector(".rs-bar i").style.width = Math.round((n / total) * 100) + "%";
+  }
+
+  function measureRsNav() {
+    var art = document.getElementById("rs-" + store.tab);
+    var nav = art && !art.hidden ? art.querySelector(".rs-nav") : null;
+    if (nav && nav.offsetHeight) document.documentElement.style.setProperty("--rs-nav-h", nav.offsetHeight + "px");
+  }
+
+  function renderResumo() {
+    buildResumos();
+    var k = store.tab, has = false;
+    Array.prototype.forEach.call(document.querySelectorAll(".rs"), function (a) {
+      var on = a.dataset.k === k;
+      a.hidden = !on;
+      if (on) has = true;
+    });
+    document.getElementById("rs-empty").hidden = has;
+    if (!has) { document.getElementById("rs-empty-name").textContent = BANK[k].name; return; }
+    renderRev(k);
+    measureRsNav();
+  }
+
+  function renderMode() {
+    var res = store.mode === "res";
+    document.getElementById("mode-sim").setAttribute("aria-pressed", res ? "false" : "true");
+    document.getElementById("mode-res").setAttribute("aria-pressed", res ? "true" : "false");
+    document.getElementById("painel").hidden = res;
+    document.getElementById("resumo").hidden = !res;
+    if (res) renderResumo(); else measureSheet();
+  }
+
+  function setMode(m) {
+    if (store.mode === m) return;
+    store.mode = m;
+    save();
+    renderMode();
+  }
+
+  function goTo(id) {
+    var el = document.getElementById(id);
+    if (!el) return;
+    el.scrollIntoView({ behavior: reduceMotion ? "auto" : "smooth", block: "start" });
+    el.focus({ preventScroll: true });
+  }
+
   function renderAll() {
     var s = ds(store.tab);
     if (!s.cur) newRound(store.tab);
     renderTabs(); renderMeta(); renderSheet(); renderQuestions(); renderFinish();
+    renderMode();
   }
 
   function selectTab(k, focus) {
@@ -847,6 +3181,40 @@ var BANK = {"es": {"name": "Engenharia de Software", "code": "ES", "topics": {"1
       return;
     }
 
+    var md = t.closest(".mode-btn");
+    if (md) { setMode(md.dataset.mode === "res" ? "res" : "sim"); return; }
+
+    var go = t.closest("[data-go]");
+    if (go) { goTo(go.dataset.go); return; }
+
+    var rb = t.closest(".rev-btn");
+    if (rb) {
+      var rk = store.tab, bk = rb.closest(".blk").dataset.b;
+      var rv = store.rev[rk] || (store.rev[rk] = {});
+      if (rv[bk]) delete rv[bk]; else rv[bk] = true;
+      save();
+      renderRev(rk);
+      return;
+    }
+
+    var dt = t.closest(".drill-toggle");
+    if (dt) {
+      var train = dt.getAttribute("aria-pressed") !== "true";
+      dt.setAttribute("aria-pressed", train ? "true" : "false");
+      var list = document.getElementById(dt.getAttribute("aria-controls"));
+      Array.prototype.forEach.call(list.querySelectorAll("details"), function (d) { d.open = !train; });
+      return;
+    }
+
+    var pk = t.closest(".rs-pick");
+    if (pk) { selectTab(pk.dataset.k, false); return; }
+
+    if (t.closest(".rs-go-sim")) {
+      setMode("sim");
+      document.getElementById("tabs").scrollIntoView({ behavior: reduceMotion ? "auto" : "smooth", block: "start" });
+      return;
+    }
+
     if (t.closest("#redo")) {
       var btn = document.getElementById("redo");
       if (btn.disabled) return;
@@ -869,6 +3237,8 @@ var BANK = {"es": {"name": "Engenharia de Software", "code": "ES", "topics": {"1
   document.getElementById("tabs-done").addEventListener("keydown", onTabKey);
 
   window.addEventListener("resize", measureSheet);
+  window.addEventListener("resize", measureRsNav);
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(measureRsNav);
 
   renderAll();
 })();
