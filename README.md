@@ -47,3 +47,15 @@ com atalho para esses dois.
 - Celular de verdade: testado no Chrome com tela e toque de celular emulados, de 320 a 1440 px, claro e escuro.
 - Leitor de tela real.
 - As bolinhas do índice ficam com cerca de 25 px a 320 px (abaixo dos 44 px recomendados), igual ao cartão-resposta.
+
+## Filtro de dificuldade (2026-12-02)
+
+Acima do botão **Refazer com novas questões** há o seletor **Todas | Fácil | Média | Difícil**, que vale para a
+próxima rodada de 15 questões. A escolha fica em `store.diff` (mesmo `localStorage`, `simulado-ads-v1`).
+
+- Cada questão do `BANK` tem o campo `d` (1 fácil, 2 média, 3 difícil). Não veio dos PDFs: foi estimado por
+  heurística (tamanho do enunciado e das alternativas, código, negação "NÃO/EXCETO", afirmativas I/II/III,
+  cálculo, alternativas parecidas entre si) e dividido em três partes iguais por matéria. É relativo à matéria.
+- Ao trocar o `index.html`, **questão nova precisa do campo `d`**, senão ela só aparece em "Todas".
+- Cada nível tem o próprio controle de inéditas: ao esgotar um nível, só ele é reiniciado; o ciclo geral
+  (`cycle`) só avança em "Todas". Funções: `poolFor`, `seenIn`, `newRound`, `renderFinish`.
