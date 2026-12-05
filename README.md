@@ -19,6 +19,14 @@ A Vercel publica a pasta `public/` (configurado em `vercel.json`, sem build).
 Substitua `public/index.html` pela versão nova da página e faça commit/push.
 **Atenção:** a página nova precisa levar junto o Resumo (veja abaixo), senão ele some.
 
+## Revisão do professor (Dispositivos Móveis, 2026-12-04)
+
+- 13 questões da revisão geral do professor, no **fim** do banco `pdm` (índices 130 a 142), todas com `d: 3`
+  (Difícil) e `p: 1`, que mostra a etiqueta **revisão do prof.**
+- Têm 5 alternativas (A–E; uma tem 4), como nos slides, e o enunciado respeita as quebras de linha.
+- No Resumo, o **bloco P** (primeiro) e 7 itens da Revisão de 5 minutos vêm desse material.
+- Ao trocar o `index.html`, leve essas questões, o bloco P, o `"E"` em `L` e o `white-space: pre-line` de `.q-text`.
+
 ## Resumo (2026-11-30)
 
 O seletor **Simulado | Resumo**, logo abaixo das matérias, troca entre as questões e o resumo da matéria escolhida.
