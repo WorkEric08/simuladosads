@@ -828,21 +828,24 @@
     background: var(--surface); color: var(--accent); cursor: pointer; font-weight: 600; font-size: 15px;
   }
   .drill-toggle[aria-pressed="true"] { background: var(--accent); color: var(--accent-ink); }
-  .drill { list-style: none; margin: 14px 0 0; padding: 0; display: grid; gap: 6px; counter-reset: dr; }
-  @media (min-width: 900px) { .drill { grid-template-columns: 1fr 1fr; } }
+  .sum { display: grid; grid-template-columns: minmax(0, 1fr); gap: 18px; margin-top: 16px; }
+  .sum-h { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 10px; margin: 0; font-family: var(--font-display); font-size: 17px; font-weight: 700; line-height: 1.3; }
+  .drill { list-style: none; margin: 8px 0 0; padding: 0; display: grid; gap: 6px; counter-reset: dr; }
+  .drill { grid-template-columns: minmax(0, 1fr); }
+  @media (min-width: 900px) { .drill { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
   .drill details { height: 100%; border: 1px solid var(--line); border-radius: 10px; background: var(--surface); }
   .drill summary {
     list-style: none; cursor: pointer; display: grid; grid-template-columns: 28px minmax(0, 1fr); gap: 10px; align-items: start;
-    min-height: 44px; padding: 10px 12px; font-size: 14.5px; line-height: 1.45;
+    min-height: 44px; padding: 10px 12px; font-size: 14.5px; font-weight: 600; line-height: 1.45;
   }
   .drill summary::-webkit-details-marker { display: none; }
   .drill summary::before {
     counter-increment: dr; content: counter(dr); display: grid; place-items: center; width: 26px; height: 22px; border-radius: 6px;
     background: var(--surface-2); color: var(--muted); font-family: var(--font-mono); font-size: 11.5px; font-weight: 600;
   }
-  .drill details > p { margin: 0; padding: 0 12px 11px 50px; font-size: 14.5px; line-height: 1.45; font-weight: 600; }
-  .drill details > p::before { content: "→ "; color: var(--accent); }
-  .drill details:not([open]) summary::after { content: "toque para ver"; grid-column: 2; font-family: var(--font-mono); font-size: 11px; color: var(--accent); letter-spacing: .04em; text-transform: uppercase; }
+  .drill details > p { margin: 0; padding: 0 12px 12px 50px; font-size: 14.5px; line-height: 1.5; overflow-wrap: anywhere; }
+  @media (max-width: 520px) { .drill details > p { padding-left: 12px; } }
+  .drill details:not([open]) summary::after { content: "toque para ver"; grid-column: 2; font-weight: 400; font-family: var(--font-mono); font-size: 11px; color: var(--accent); letter-spacing: .04em; text-transform: uppercase; }
 
   .rs-end { display: grid; gap: 10px; justify-items: start; margin-top: 18px; }
   .rs-end p { margin: 0; font-size: 14.5px; color: var(--muted); }
@@ -1761,44 +1764,63 @@ public void soma() {
         </section>
 
         <section class="blk final" id="ts-final" tabindex="-1" aria-labelledby="ts-final-t">
-          <header class="blk-head"><span class="blk-tag">Revisão final</span><span class="blk-uas">5 minutos antes da prova</span></header>
-          <h3 class="blk-title" id="ts-final-t">Se a questão fala em… a resposta é…</h3>
+          <header class="blk-head"><span class="blk-tag">Revisão final</span><span class="stars" role="img" aria-label="Peso 5 de 5">★★★★★</span><span class="blk-uas">5 minutos antes da prova</span></header>
+          <h3 class="blk-title" id="ts-final-t">Resumo do que mais cai</h3>
           <div class="drill-top">
-            <p>No modo treino as respostas ficam escondidas: toque em cada item para conferir.</p>
+            <p>Só os blocos de peso máximo (A a E). No modo treino o texto fica escondido: tente lembrar e toque no tema para conferir.</p>
             <button type="button" class="drill-toggle" aria-pressed="false" aria-controls="ts-drill">Modo treino</button>
           </div>
-          <ol class="drill" id="ts-drill">
-            <li><details open><summary><span>Ação humana · no código · na execução</span></summary><p>Erro → defeito → falha</p></details></li>
-            <li><details open><summary><span>“Do jeito certo?” · especificação · estático</span></summary><p>Verificação</p></details></li>
-            <li><details open><summary><span>“Produto certo?” · necessidade do usuário · dinâmico</span></summary><p>Validação</p></details></li>
-            <li><details open><summary><span>Código, laços, decisões, caminhos</span></summary><p>Caixa-branca (estrutural)</p></details></li>
-            <li><details open><summary><span>Requisitos, entradas e saídas, sem ver o código</span></summary><p>Caixa-preta (funcional)</p></details></li>
-            <li><details open><summary><span>SQL, banco de dados, web services</span></summary><p>Caixa-cinza</p></details></li>
-            <li><details open><summary><span>Menor parte, isolada, feita pelo programador</span></summary><p>Teste de unidade</p></details></li>
-            <li><details open><summary><span>Transmissão de dados entre as partes</span></summary><p>Teste de integração</p></details></li>
-            <li><details open><summary><span>Ponta a ponta, funcionais e não funcionais</span></summary><p>Teste de sistema</p></details></li>
-            <li><details open><summary><span>Cliente decide se aceita; não busca defeitos</span></summary><p>Teste de aceitação</p></details></li>
-            <li><details open><summary><span>Repetir tudo depois de uma mudança</span></summary><p>Regressão (motivo nº 1: nova funcionalidade)</p></details></li>
-            <li><details open><summary><span>Ruptura · uso normal · muito tempo ligado</span></summary><p>Estresse · carga · estabilidade</p></details></li>
-            <li><details open><summary><span>Hardware planejado · vários ambientes</span></summary><p>Configuração · instalação</p></details></li>
-            <li><details open><summary><span>Faixa de 1 a 12, valor limite</span></summary><p>0, 1, 12 e 13</p></details></li>
-            <li><details open><summary><span>Classes para um intervalo · para booleano</span></summary><p>1 válida + 2 inválidas · 1 válida + 1 inválida</p></details></li>
-            <li><details open><summary><span>Coluna da tabela de decisão · “—”</span></summary><p>1 caso de teste · don't care</p></details></li>
-            <li><details open><summary><span>A ação depende do estado atual</span></summary><p>Transição de estados</p></details></li>
-            <li><details open><summary><span>Complexidade ciclomática</span></summary><p>E − N + 2 = P + 1 = regiões</p></details></li>
-            <li><details open><summary><span>Laços aninhados</span></summary><p>Começa pelo mais interno (Beizer)</p></details></li>
-            <li><details open><summary><span>Variável dentro de um if</span></summary><p>Uso predicativo</p></details></li>
-            <li><details open><summary><span>IEEE 829: problema para avaliar depois · equipes diferentes</span></summary><p>Relatório de incidentes · relatório de encaminhamento de itens</p></details></li>
-            <li><details open><summary><span>PMBOK: conforme o planejado · formaliza a aceitação</span></summary><p>Monitoramento e controle · encerramento</p></details></li>
-            <li><details open><summary><span>Elaborar os casos de teste (estágios)</span></summary><p>Especificação</p></details></li>
-            <li><details open><summary><span>Bug: próxima versão · conserto criou nova falha</span></summary><p>Deferred · reopen</p></details></li>
-            <li><details open><summary><span>Provisória · definitiva</span></summary><p>Solução de contorno · erro conhecido</p></details></li>
-            <li><details open><summary><span>Gestão de testes em PHP · grava e reproduz · obrigatória no Robot</span></summary><p>TestLink · Selenium IDE · Test Cases</p></details></li>
-            <li><details open><summary><span>Versão antiga como referência · lista de perguntas</span></summary><p>Test oracle · phoenix checklist</p></details></li>
-            <li><details open><summary><span>Red → green → refactor</span></summary><p>TDD: o teste vem antes do código</p></details></li>
-            <li><details open><summary><span>Alfa · beta</span></summary><p>Usuários internos · grupo limitado de usuários externos</p></details></li>
-            <li><details open><summary><span>Os 6 atributos da ISO 9126</span></summary><p>Funcionalidade, confiabilidade, usabilidade, eficiência, manutenibilidade, portabilidade</p></details></li>
-          </ol>
+          <div class="sum" id="ts-drill">
+            <div class="sum-blk">
+              <h4 class="sum-h"><span class="blk-tag">Bloco A</span>Fundamentos: erro, defeito, falha e V&amp;V</h4>
+              <ol class="drill">
+                <li><details open><summary><span>Erro × defeito × falha</span></summary><p><b>Erro</b> é a ação humana → <b>defeito</b> (bug) fica no código → <b>falha</b> aparece na execução. Linha com defeito que nunca é executada não gera falha.</p></details></li>
+                <li><details open><summary><span>Verificação × validação</span></summary><p><b>Verificação</b>: “do jeito certo?”, confere a especificação, é <b>estática</b> (sem executar). <b>Validação</b>: “o produto certo?”, olha a necessidade do usuário, é <b>dinâmica</b>. Antes das duas vem o <b>estudo de viabilidade</b>.</p></details></li>
+                <li><details open><summary><span>Custo e limite do teste</span></summary><p>Corrigir fica <b>exponencialmente mais caro</b> nas fases finais. Teste mostra a <b>presença</b> de defeitos, nunca a ausência.</p></details></li>
+                <li><details open><summary><span>Quem testa e principal causa de defeitos</span></summary><p>Quem desenvolveu <b>não testa</b> o próprio software (exceção: teste de unidade). Principal causa de defeitos: <b>levantamento de requisitos</b> mal feito.</p></details></li>
+                <li><details open><summary><span>Os 6 atributos da ISO 9126</span></summary><p><b>Funcionalidade, confiabilidade, usabilidade, eficiência, manutenibilidade e portabilidade.</b> Robustez = funcionar em condições não previstas (confiabilidade).</p></details></li>
+              </ol>
+            </div>
+            <div class="sum-blk">
+              <h4 class="sum-h"><span class="blk-tag">Bloco B</span>Caixa-branca, caixa-preta e caixa-cinza</h4>
+              <ol class="drill">
+                <li><details open><summary><span>Caixa-branca</span></summary><p>Também chamada <b>estrutural</b> ou de vidro. Vê o <b>código</b>: condições, laços, decisões e caminhos. Acha cálculo errado e laço mal terminado.</p></details></li>
+                <li><details open><summary><span>Caixa-preta</span></summary><p>Também chamada <b>funcional</b>. Só <b>entradas e saídas</b>, comparadas com os requisitos, sem ver o código. Acha campo obrigatório em branco, data futura e valor fora do intervalo.</p></details></li>
+                <li><details open><summary><span>Caixa-cinza</span></summary><p>Acessa <b>parte</b> da estrutura, normalmente o <b>banco de dados por SQL</b>, sem ler o código. Principal aplicação: <b>web services</b>.</p></details></li>
+              </ol>
+            </div>
+            <div class="sum-blk">
+              <h4 class="sum-h"><span class="blk-tag">Bloco C</span>Níveis de teste, regressão e TDD</h4>
+              <ol class="drill">
+                <li><details open><summary><span>Unidade</span></summary><p>Menor parte <b>isolada</b> (método, classe), feita pelo <b>programador</b>. Verifica interface, estruturas de dados locais, condições-limite, caminhos independentes e tratamento de erro.</p></details></li>
+                <li><details open><summary><span>Integração</span></summary><p>Falhas de <b>comunicação e transmissão de dados</b> entre as partes (A devolve texto, B espera inteiro).</p></details></li>
+                <li><details open><summary><span>Sistema</span></summary><p>O sistema <b>todo</b>, ponta a ponta, em ambiente parecido com o real: requisitos <b>funcionais e não funcionais</b>. Integração com <b>outros</b> sistemas entra aqui.</p></details></li>
+                <li><details open><summary><span>Aceitação (e alfa × beta)</span></summary><p>Último nível, com o <b>cliente</b>: decide se aceita, <b>não busca defeitos</b>. De entrega = uma equipe recebe o módulo de outra. <b>Alfa</b>: usuários internos. <b>Beta</b>: grupo limitado de externos.</p></details></li>
+                <li><details open><summary><span>Modelo V: o par de cada etapa</span></summary><p>Requisitos do usuário ↔ <b>aceitação</b> · especificação do sistema ↔ <b>sistema</b> · arquitetura ↔ <b>integração</b> · módulos ↔ <b>unidade</b>.</p></details></li>
+                <li><details open><summary><span>Regressão</span></summary><p>Depois de uma mudança, <b>repete os testes</b> do software todo ou das partes críticas. Motivo mais comum: <b>nova funcionalidade</b>. É demorado, então se <b>automatiza</b>.</p></details></li>
+                <li><details open><summary><span>TDD</span></summary><p><b>Red</b> (teste que falha) → <b>green</b> (código mínimo para passar) → <b>refactor</b> (melhora sem mudar o comportamento). O teste vem antes do código.</p></details></li>
+              </ol>
+            </div>
+            <div class="sum-blk">
+              <h4 class="sum-h"><span class="blk-tag">Bloco D</span>Tipos de teste</h4>
+              <ol class="drill">
+                <li><details open><summary><span>Carga × estresse × estabilidade × volume</span></summary><p><b>Carga</b>: uso normal. <b>Estresse</b>: até o limite, o ponto de ruptura. <b>Estabilidade</b>: muito tempo ligado. <b>Volume</b>: quanto dado ou tráfego aguenta.</p></details></li>
+                <li><details open><summary><span>Instalação × configuração</span></summary><p><b>Instalação</b>: vários hardwares, sistemas e redes. <b>Configuração</b>: o hardware <b>para o qual foi planejado</b>.</p></details></li>
+                <li><details open><summary><span>Usabilidade e segurança</span></summary><p><b>Usabilidade</b>: usuários fazem tarefas e os analistas observam e anotam. <b>Segurança</b>: só perfis autorizados acessam os dados.</p></details></li>
+                <li><details open><summary><span>Funcional, manutenção e integridade</span></summary><p><b>Funcional</b>: faz o que deveria (casos de uso). <b>Manutenção</b>: a mudança causou falha no todo? <b>Integridade</b>: resistência a falhas.</p></details></li>
+              </ol>
+            </div>
+            <div class="sum-blk">
+              <h4 class="sum-h"><span class="blk-tag">Bloco E</span>Técnicas de caixa-preta</h4>
+              <ol class="drill">
+                <li><details open><summary><span>Valor limite (campo de 1 a 12)</span></summary><p>Bordas e logo fora: <b>0, 1, 12 e 13</b>. Com 3 valores por borda: 0, 1, 2 e 11, 12, 13.</p></details></li>
+                <li><details open><summary><span>Partição de equivalência</span></summary><p>Um valor por classe. Intervalo ou valor específico: <b>1 válida + 2 inválidas</b>. Conjunto ou booleano: <b>1 válida + 1 inválida</b>.</p></details></li>
+                <li><details open><summary><span>Tabela de decisão</span></summary><p>Para <b>várias condições combinadas</b>. Cada <b>coluna</b> = uma regra = um caso de teste. “—” = <b>don’t care</b>. Minimizar = mesclar colunas que levam à mesma ação.</p></details></li>
+                <li><details open><summary><span>Transição de estados × caso de uso</span></summary><p><b>Estados</b>: a ação depende do estado atual (cartão bloqueado após 3 senhas erradas). <b>Caso de uso</b>: pré e pós-condições, fluxo principal e alternativo.</p></details></li>
+              </ol>
+            </div>
+          </div>
+          <p class="tip" style="margin-top:16px"><b>Na hora da prova</b>Alternativas com “garante”, “elimina todos os erros” ou “100%” quase sempre estão erradas. Em afirmativas, julgue cada frase sozinha.</p>
         </section>
       </div>
 
@@ -2800,51 +2822,67 @@ public boolean onOptionsItemSelected(
         </section>
 
         <section class="blk final" id="pdm-final" tabindex="-1" aria-labelledby="pdm-final-t">
-          <header class="blk-head"><span class="blk-tag">Revisão final</span><span class="blk-uas">5 minutos antes da prova</span></header>
-          <h3 class="blk-title" id="pdm-final-t">Se a questão fala em… a resposta é…</h3>
+          <header class="blk-head"><span class="blk-tag">Revisão final</span><span class="stars" role="img" aria-label="Peso 5 de 5">★★★★★</span><span class="blk-uas">5 minutos antes da prova</span></header>
+          <h3 class="blk-title" id="pdm-final-t">Resumo do que mais cai</h3>
           <div class="drill-top">
-            <p>No modo treino as respostas ficam escondidas: toque em cada item para conferir.</p>
+            <p>Só os blocos de peso máximo (revisão do professor e A a D). No modo treino o texto fica escondido: tente lembrar e toque no tema para conferir.</p>
             <button type="button" class="drill-toggle" aria-pressed="false" aria-controls="pdm-drill">Modo treino</button>
           </div>
-          <ol class="drill" id="pdm-drill">
-            <li><details open><summary><span>Pedir permissão no manifesto · onde ela fica</span></summary><p>&lt;uses-permission&gt; · AndroidManifest.xml</p></details></li>
-            <li><details open><summary><span>Aberto, customizável, várias marcas, sem software intermediário</span></summary><p>Android</p></details></li>
-            <li><details open><summary><span>Android Studio é · linguagens nativas</span></summary><p>IDE · Java ou Kotlin</p></details></li>
-            <li><details open><summary><span>Código Java · recursos · compilação</span></summary><p>Pasta java · pasta res · build.gradle (Groovy)</p></details></li>
-            <li><details open><summary><span>Define a tela · base dos componentes visuais</span></summary><p>Activity · View</p></details></li>
-            <li><details open><summary><span>3 sensores internos manipuláveis</span></summary><p>Acelerômetro, giroscópio e proximidade</p></details></li>
-            <li><details open><summary><span>onActivated · onResignActivation · onTerminate</span></summary><p>Não são do ciclo da Activity: alternativa errada</p></details></li>
-            <li><details open><summary><span>Tela com a qual o usuário interage</span></summary><p>Activity</p></details></li>
-            <li><details open><summary><span>1º método e único obrigatório</span></summary><p>onCreate() (chama setContentView)</p></details></li>
-            <li><details open><summary><span>Salvar os dados antes de sair</span></summary><p>onPause()</p></details></li>
-            <li><details open><summary><span>Tempo visível · tempo em primeiro plano</span></summary><p>onStart–onStop · onResume–onPause</p></details></li>
-            <li><details open><summary><span>Parou e voltou</span></summary><p>onStop → onRestart → onStart → onResume</p></details></li>
-            <li><details open><summary><span>Visível sem foco · invisível na memória</span></summary><p>Paused · Stopped</p></details></li>
-            <li><details open><summary><span>Pilha de activities</span></summary><p>LIFO</p></details></li>
-            <li><details open><summary><span>Tela inicial no manifesto</span></summary><p>intent-filter com MAIN + LAUNCHER</p></details></li>
-            <li><details open><summary><span>Fecha e destrói a activity</span></summary><p>finish()</p></details></li>
-            <li><details open><summary><span>Diz a classe · declara uma ação para outro app</span></summary><p>Intent explícito · implícito</p></details></li>
-            <li><details open><summary><span>Abrir tela levando um dado</span></summary><p>new Intent(contexto, Tela.class) + putExtra("chave", valor)</p></details></li>
-            <li><details open><summary><span>Pegar os dados na tela aberta</span></summary><p>getIntent().getExtras() ou getStringExtra("chave")</p></details></li>
-            <li><details open><summary><span>Abrir e receber um resultado de volta</span></summary><p>startActivityForResult + onActivityResult</p></details></li>
-            <li><details open><summary><span>Sem sessão · opcional · load balancer · links na resposta</span></summary><p>Stateless · code-on-demand · camadas · hypermedia</p></details></li>
-            <li><details open><summary><span>Obter · criar · atualizar · remover</span></summary><p>GET · POST · PUT · DELETE</p></details></li>
-            <li><details open><summary><span>REST × SOAP</span></summary><p>REST é mais leve, só HTTP; SOAP é padrão rígido</p></details></li>
-            <li><details open><summary><span>Criar e conectar o banco</span></summary><p>SQLiteOpenHelper: onCreate (tabelas) + onUpgrade</p></details></li>
-            <li><details open><summary><span>Gravar · ler · par coluna/valor · resultado da consulta</span></summary><p>getWritableDatabase · getReadableDatabase · ContentValues · Cursor</p></details></li>
-            <li><details open><summary><span>Primitivos privados em chave-valor</span></summary><p>SharedPreferences</p></details></li>
-            <li><details open><summary><span>Por que o SQLite</span></summary><p>Open source, escrito em C, sem servidor, privado do app, ACID</p></details></li>
-            <li><details open><summary><span>Ícones · textos · classe gerada</span></summary><p>mipmap/ · res/values/strings.xml (@string/nome) · R (não editar)</p></details></li>
-            <li><details open><summary><span>Linear sem orientation · weight maior · Relative sem regra</span></summary><p>Horizontal · expande · canto superior esquerdo</p></details></li>
-            <li><details open><summary><span>Infla o XML · antes de mostrar · clique longo · abaixo da âncora</span></summary><p>MenuInflater · onPrepareOptionsMenu · contextual · PopUp</p></details></li>
-            <li><details open><summary><span>Inclinação · norte · orelha · brilho · altitude</span></summary><p>Giroscópio · magnetômetro · proximidade · luz · barômetro</p></details></li>
-            <li><details open><summary><span>HTML/CSS/JS na WebView · acesso total ao hardware</span></summary><p>Híbrido (com plugins) · nativo</p></details></li>
-            <li><details open><summary><span>let · var · for…in · for…of</span></summary><p>Bloco · função · chaves · valores</p></details></li>
-            <li><details open><summary><span>Ionic: quem criou · roda no navegador · teste rápido · acesso nativo</span></summary><p>Drifty Co. (2013) · ionic serve · DevApp · Capacitor</p></details></li>
-            <li><details open><summary><span>Apple × Google na publicação</span></summary><p>US$ 99/ano, Mac com Xcode, testes rígidos × US$ 25 uma vez, .apk assinado</p></details></li>
-            <li><details open><summary><span>Só a própria classe · executa 1 vez · resto</span></summary><p>private · do…while · %</p></details></li>
-            <li><details open><summary><span>Build · pausa a execução · RAM e CPU · hardware emulado</span></summary><p>Gradle · break point · monitor de recursos · AVD</p></details></li>
-          </ol>
+          <div class="sum" id="pdm-drill">
+            <div class="sum-blk">
+              <h4 class="sum-h"><span class="blk-tag">Bloco P</span>Revisão do professor</h4>
+              <ol class="drill">
+                <li><details open><summary><span>Android: como reconhecer</span></summary><p>Do <b>Google</b>, <b>código aberto</b>, totalmente <b>customizável</b>, em várias marcas, transfere arquivos <b>sem software intermediário</b>. Em comum com o Linux: o <b>kernel</b>.</p></details></li>
+                <li><details open><summary><span>Android Studio e linguagens</span></summary><p>É a <b>IDE</b> oficial, baseada no IntelliJ IDEA (não é SDK, biblioteca nem plugin). Linguagens nativas: <b>Java ou Kotlin</b>.</p></details></li>
+                <li><details open><summary><span>AndroidManifest.xml e permissão</span></summary><p>XML <b>obrigatório</b>, a base do app, com as <b>informações essenciais</b>. Permissão é pedida nele com <code>&lt;uses-permission&gt;</code> (GPS → localização).</p></details></li>
+                <li><details open><summary><span>Estrutura do projeto</span></summary><p><code>manifests/</code> o manifesto · <code>java/</code> activities e testes · <code>res/</code> recursos · <code>build.gradle</code> compilação, em <b>Groovy</b> (o professor chama de pasta).</p></details></li>
+                <li><details open><summary><span>Correlacione: findViewById, setContentView, R</span></summary><p><code>findViewById</code> <b>recupera um componente</b> · <code>setContentView</code> <b>liga a activity à view</b> · classe <code>R</code> é <b>gerada automaticamente</b>.</p></details></li>
+                <li><details open><summary><span>Activity × View</span></summary><p><b>Activity</b> define a tela e a passagem de parâmetros. <b>View</b> desenha e é a <b>base dos componentes visuais</b>.</p></details></li>
+                <li><details open><summary><span>3 sensores fáceis de usar</span></summary><p><b>Acelerômetro, giroscópio e proximidade.</b></p></details></li>
+                <li><details open><summary><span>REST na revisão: certo e errado</span></summary><p>Certo: usa o <b>HTTP com todos os métodos</b> e cada aplicação vira um <b>conjunto de recursos</b>. Errado: “só tipos primitivos”, “sem navegador”, “sem HTTPS”, “sem credenciais”.</p></details></li>
+              </ol>
+            </div>
+            <div class="sum-blk">
+              <h4 class="sum-h"><span class="blk-tag">Bloco A</span>Activity e ciclo de vida</h4>
+              <ol class="drill">
+                <li><details open><summary><span>O que é uma Activity</span></summary><p>A <b>tela</b> com a qual o usuário interage. A classe estende <code>Activity</code> ou <code>AppCompatActivity</code>.</p></details></li>
+                <li><details open><summary><span>Ordem do ciclo de vida</span></summary><p><code>onCreate → onStart → onResume → onPause → onStop → onDestroy</code>. Parou e voltou: <code>onRestart → onStart → onResume</code>. Não existem nele: onActivated, onResignActivation, onTerminate.</p></details></li>
+                <li><details open><summary><span>Métodos que mais cobram</span></summary><p><code>onCreate</code>: 1º e <b>único obrigatório</b>, chama <code>setContentView</code>. <code>onPause</code>: <b>salvar os dados</b>. <code>finish()</code>: fecha e destrói.</p></details></li>
+                <li><details open><summary><span>Visível × primeiro plano</span></summary><p>Visível: <b>onStart até onStop</b>. Primeiro plano, com foco: <b>onResume até onPause</b>.</p></details></li>
+                <li><details open><summary><span>Os 3 estados</span></summary><p><b>Resumed</b>: com foco. <b>Paused</b>: visível, sem foco. <b>Stopped</b>: invisível, ainda na memória.</p></details></li>
+                <li><details open><summary><span>Pilha e tela inicial</span></summary><p>A pilha é <b>LIFO</b> (Voltar destrói a do topo). Tela inicial no manifesto: intent-filter com <b>MAIN + LAUNCHER</b>.</p></details></li>
+              </ol>
+            </div>
+            <div class="sum-blk">
+              <h4 class="sum-h"><span class="blk-tag">Bloco B</span>Navegação entre telas</h4>
+              <ol class="drill">
+                <li><details open><summary><span>Intent explícito × implícito</span></summary><p><b>Explícito</b>: diz a <b>classe</b>, para o próprio app (use para serviços). <b>Implícito</b>: declara uma <b>ação</b> que outro app pode atender (mapa, SMS, ligação).</p></details></li>
+                <li><details open><summary><span>Abrir uma tela levando um dado</span></summary><p><code>Intent i = new Intent(Atual.this, Nova.class);</code> <code>i.putExtra("chave", valor);</code> <code>startActivity(i);</code> Já <code>putExtras</code> recebe um <b>Bundle</b>.</p></details></li>
+                <li><details open><summary><span>Receber o dado na outra tela</span></summary><p><code>getIntent().getStringExtra("chave")</code> ou <code>getIntent().getExtras()</code> para pegar o Bundle (chave/valor). O Bundle <b>não é obrigatório</b>.</p></details></li>
+                <li><details open><summary><span>Receber um resultado de volta</span></summary><p><code>startActivityForResult</code> → a resposta chega em <code>onActivityResult</code>: confira o requestCode e o <code>RESULT_OK</code>.</p></details></li>
+              </ol>
+            </div>
+            <div class="sum-blk">
+              <h4 class="sum-h"><span class="blk-tag">Bloco C</span>WebServices RESTful</h4>
+              <ol class="drill">
+                <li><details open><summary><span>O que é REST</span></summary><p><b>Estilo de arquitetura</b> sobre HTTP, <b>não é protocolo</b>. O recurso é identificado por uma <b>URI</b> e representado em JSON, XML etc.</p></details></li>
+                <li><details open><summary><span>Os 4 verbos</span></summary><p><b>GET</b> obtém · <b>POST</b> cria · <b>PUT</b> atualiza (cria se não existir) · <b>DELETE</b> remove.</p></details></li>
+                <li><details open><summary><span>As restrições</span></summary><p>Cliente-servidor · <b>stateless</b> (sem sessão no servidor) · cacheable · interface uniforme (com <b>hypermedia</b>, os links) · camadas (load balancer) · <b>code-on-demand, a única opcional</b>.</p></details></li>
+                <li><details open><summary><span>REST × SOAP</span></summary><p><b>REST</b> é mais leve e usa o HTTP direto. <b>SOAP</b> é um protocolo de regras rígidas. Os dois podem ser combinados.</p></details></li>
+              </ol>
+            </div>
+            <div class="sum-blk">
+              <h4 class="sum-h"><span class="blk-tag">Bloco D</span>Persistência com SQLite</h4>
+              <ol class="drill">
+                <li><details open><summary><span>Por que o SQLite</span></summary><p><b>Open source, escrito em C</b>, sem servidor, zero configuração, <b>privado do app</b> e ACID. Não foi feito pelo Google.</p></details></li>
+                <li><details open><summary><span>Criar e abrir o banco</span></summary><p><code>SQLiteOpenHelper</code>: <code>onCreate</code> cria as tabelas, <code>onUpgrade</code> atualiza. <code>getWritableDatabase</code> grava, <code>getReadableDatabase</code> lê.</p></details></li>
+                <li><details open><summary><span>CRUD: ContentValues e Cursor</span></summary><p><code>ContentValues</code> guarda os pares <b>coluna/valor</b> do insert e do update. Toda consulta devolve um <code>Cursor</code> (<code>moveToFirst</code>, <code>moveToNext</code>).</p></details></li>
+                <li><details open><summary><span>Formas de guardar dados</span></summary><p><code>SharedPreferences</code> (primitivos em <b>chave-valor</b>) · armazenamento interno (privado) · externo (público) · SQLite (dados estruturados) · rede.</p></details></li>
+                <li><details open><summary><span>O que o SQLite não suporta (quadro do material)</span></summary><p>FOREIGN KEY, TRIGGERS, RIGHT JOIN, FULL OUTER JOIN, GRANT, REVOKE e DELETE em várias tabelas. ALTER TABLE é parcial.</p></details></li>
+              </ol>
+            </div>
+          </div>
+          <p class="tip" style="margin-top:16px"><b>Na hora da prova</b>Em questão de código, leia devagar: <code>.class</code> × <code>.java</code> e <code>putExtra</code> × <code>putExtras</code>. Em afirmativas, julgue cada frase sozinha.</p>
         </section>
       </div>
 
